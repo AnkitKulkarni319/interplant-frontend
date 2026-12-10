@@ -1,0 +1,301 @@
+
+<mvc:View
+    controllerName="interplant.stock.storemanager.storemanager.controller.TransferTrackingDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form">
+
+    <Page
+        title="Transfer Tracking Details"
+        showNavButton="true"
+        navButtonPress=".onBack"
+        class="sapUiResponsiveContentPadding">
+
+        <content>
+            <VBox class="sapUiSmallMarginBottom">
+
+                <!-- Page Heading -->
+                <VBox class="sapUiSmallMarginBottom">
+                    <Title
+                        text="Transfer Tracking Overview"
+                        level="H2"/>
+
+                    <Text
+                        text="View transfer information, material quantities and complete transfer history."
+                        class="sapUiTinyMarginTop"/>
+                </VBox>
+
+                <!-- Transfer Information -->
+                <Panel
+                    headerText="Transfer Information"
+                    expandable="false"
+                    class="sapUiSmallMarginBottom">
+
+                    <content>
+                        <Toolbar>
+                            <ToolbarSpacer/>
+
+                            <Button
+                                text="Refresh"
+                                icon="sap-icon://refresh"
+                                type="Transparent"
+                                press=".onRefresh"/>
+                        </Toolbar>
+
+                        <form:SimpleForm
+                            editable="false"
+                            layout="ResponsiveGridLayout"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4"
+                            labelSpanS="12"
+                            emptySpanXL="0"
+                            emptySpanL="0"
+                            emptySpanM="0"
+                            emptySpanS="0"
+                            adjustLabelSpan="false"
+                            singleContainerFullSize="false">
+
+                            <Label text="Transfer Number"/>
+                            <Text text="{tracking>/transferNumber}"/>
+
+                            <Label text="Source Plant"/>
+                            <Text text="{tracking>/sourcePlant}"/>
+
+                            <Label text="Source Storage Location"/>
+                            <Text text="{tracking>/sourceStorageLocation}"/>
+
+                            <Label text="Destination Plant"/>
+                            <Text text="{tracking>/destinationPlant}"/>
+
+                            <Label text="Destination Storage Location"/>
+                            <Text text="{tracking>/destinationStorageLocation}"/>
+
+                            <Label text="Status"/>
+                            <Text text="{tracking>/status}"/>
+
+                        </form:SimpleForm>
+                    </content>
+                </Panel>
+
+                <!-- Material Tracking -->
+                <Panel
+                    headerText="Material Tracking"
+                    expandable="false"
+                    class="sapUiSmallMarginBottom">
+
+                    <content>
+                        <Table
+                            id="trackingItemsTable"
+                            items="{trackingItems>/items}"
+                            growing="true"
+                            growingScrollToLoad="true"
+                            growingThreshold="20"
+                            fixedLayout="true"
+                            popinLayout="GridSmall"
+                            autoPopinMode="false"
+                            noDataText="No material tracking details found">
+
+                            <columns>
+                                <Column width="9rem">
+                                    <Text text="Material Code"/>
+                                </Column>
+
+                                <Column
+                                    width="15rem"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                    popinDisplay="Inline">
+                                    <Text text="Material Description"/>
+                                </Column>
+
+                                <Column
+                                    width="9rem"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                    popinDisplay="Inline">
+                                    <Text text="Batch Number"/>
+                                </Column>
+
+                                <Column
+                                    width="5rem"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                    popinDisplay="Inline">
+                                    <Text text="UOM"/>
+                                </Column>
+
+                                <Column
+                                    width="7rem"
+                                    hAlign="End"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                    popinDisplay="Inline">
+                                    <Text text="Requested"/>
+                                </Column>
+
+                                <Column
+                                    width="7rem"
+                                    hAlign="End"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                    popinDisplay="Inline">
+                                    <Text text="Dispatched"/>
+                                </Column>
+
+                                <Column
+                                    width="7rem"
+                                    hAlign="End"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                    popinDisplay="Inline">
+                                    <Text text="Received"/>
+                                </Column>
+
+                                <Column
+                                    width="7rem"
+                                    hAlign="End"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                    popinDisplay="Inline">
+                                    <Text text="Damaged"/>
+                                </Column>
+
+                                <Column
+                                    width="14rem"
+                                    minScreenWidth="Desktop"
+                                    demandPopin="true"
+                                    popinDisplay="Inline">
+                                    <Text text="Discrepancy Reason"/>
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text
+                                            text="{trackingItems>materialCode}"
+                                            wrapping="false"/>
+
+                                        <Text
+                                            text="{trackingItems>materialDescription}"
+                                            wrapping="true"/>
+
+                                        <Text
+                                            text="{trackingItems>batchNumber}"
+                                            wrapping="false"/>
+
+                                        <Text
+                                            text="{trackingItems>uom}"
+                                            wrapping="false"/>
+
+                                        <Text
+                                            text="{trackingItems>requestedQty}"
+                                            textAlign="End"/>
+
+                                        <Text
+                                            text="{trackingItems>dispatchedQty}"
+                                            textAlign="End"/>
+
+                                        <Text
+                                            text="{trackingItems>receivedQty}"
+                                            textAlign="End"/>
+
+                                        <Text
+                                            text="{trackingItems>damagedQty}"
+                                            textAlign="End"/>
+
+                                        <Text
+                                            text="{trackingItems>discrepancyReason}"
+                                            wrapping="true"
+                                            visible="{= !!${trackingItems>discrepancyReason} }"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+
+                        </Table>
+                    </content>
+                </Panel>
+
+                <!-- Transfer History -->
+                <Panel
+                    headerText="Transfer History"
+                    expandable="false"
+                    class="sapUiSmallMarginBottom">
+
+                    <content>
+                        <Table
+                            id="trackingEventsTable"
+                            items="{trackingEvents>/events}"
+                            growing="true"
+                            growingScrollToLoad="true"
+                            growingThreshold="20"
+                            fixedLayout="true"
+                            popinLayout="GridSmall"
+                            autoPopinMode="false"
+                            noDataText="No transfer history found">
+
+                            <columns>
+                                <Column width="12rem">
+                                    <Text text="Event"/>
+                                </Column>
+
+                                <Column
+                                    width="25rem"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                    popinDisplay="Inline">
+                                    <Text text="Description"/>
+                                </Column>
+
+                                <Column
+                                    width="12rem"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                    popinDisplay="Inline">
+                                    <Text text="Performed By"/>
+                                </Column>
+
+                                <Column
+                                    width="13rem"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                    popinDisplay="Inline">
+                                    <Text text="Date and Time"/>
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text
+                                            text="{trackingEvents>eventType}"
+                                            wrapping="true"/>
+
+                                        <Text
+                                            text="{trackingEvents>notes}"
+                                            wrapping="true"/>
+
+                                        <Text
+                                            text="{trackingEvents>performedBy}"
+                                            wrapping="false"/>
+
+                                        <Text
+                                            text="{trackingEvents>createdAt}"
+                                            wrapping="false"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+
+                        </Table>
+                    </content>
+                </Panel>
+
+            </VBox>
+        </content>
+
+    </Page>
+</mvc:View>

@@ -1,0 +1,308 @@
+
+<mvc:View
+    controllerName="interplant.stock.storemanager.storemanager.controller.TransferApprovals"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Transfer Approvals"
+        showNavButton="true"
+        navButtonPress=".onBack"
+        enableScrolling="true">
+
+        <content>
+            <VBox
+                class="sapUiResponsiveContentPadding"
+                width="100%">
+
+                <!-- Page Header -->
+                <VBox class="sapUiSmallMarginBottom">
+                    <Title
+                        text="Transfer Approvals"
+                        level="H1" />
+
+                    <Text
+                        text="Review and process inter-plant stock transfer requests."
+                        wrapping="true"
+                        class="sapUiSmallMarginTop" />
+                </VBox>
+
+                <!-- Main Panel -->
+                <Panel
+                    class="sapUiResponsiveMargin"
+                    width="auto"
+                    backgroundDesign="Solid">
+
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title
+                                text="Pending Transfer Requests"
+                                level="H2" />
+
+                            <ToolbarSpacer />
+
+                            <Button
+                                text="Refresh"
+                                icon="sap-icon://refresh"
+                                type="Transparent"
+                                press=".onRefresh" />
+                        </Toolbar>
+                    </headerToolbar>
+
+                    <content>
+
+                        <!-- Collapsible Filter Bar -->
+                        <VBox class="sapUiSmallMargin">
+
+                            <Toolbar design="Transparent">
+                                <Title
+                                    text="Filter Requests"
+                                    level="H4" />
+
+                                <ToolbarSpacer />
+
+                                <Button
+                                    id="filterToggleButton"
+                                    icon="sap-icon://slim-arrow-up"
+                                    type="Transparent"
+                                    tooltip="Hide Filters"
+                                    press=".onToggleFilters" />
+                            </Toolbar>
+
+                            <VBox
+                                id="filterContent"
+                                visible="true"
+                                class="sapUiSmallMarginTop">
+
+                                <HBox
+                                    wrap="Wrap"
+                                    alignItems="End"
+                                    width="100%">
+
+                                    <!-- Transfer Number -->
+                                    <VBox
+                                        width="15rem"
+                                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                        <Label text="Transfer Number" />
+
+                                        <SearchField
+                                            id="transferNumberFilter"
+                                            width="100%"
+                                            placeholder="Search transfer number"
+                                            liveChange=".onFilterChange" />
+                                    </VBox>
+
+                                    <!-- Source Plant -->
+                                    <VBox
+                                        width="15rem"
+                                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                        <Label text="Source Plant" />
+
+                                        <Select
+                                            id="sourcePlantFilter"
+                                            width="100%"
+                                            selectedKey=""
+                                            change=".onFilterChange">
+
+                                            <items>
+                                                <core:Item
+                                                    key=""
+                                                    text="All Source Plants" />
+                                            </items>
+
+                                        </Select>
+                                    </VBox>
+
+                                    <!-- Destination Plant -->
+                                    <VBox
+                                        width="15rem"
+                                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                        <Label text="Destination Plant" />
+
+                                        <Select
+                                            id="destinationPlantFilter"
+                                            width="100%"
+                                            selectedKey=""
+                                            change=".onFilterChange">
+
+                                            <items>
+                                                <core:Item
+                                                    key=""
+                                                    text="All Destination Plants" />
+                                            </items>
+
+                                        </Select>
+                                    </VBox>
+
+                                    <!-- Transfer Status -->
+                                    <VBox
+                                        width="15rem"
+                                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                        <Label text="Transfer Status" />
+
+                                        <Select
+                                            id="transferStatusFilter"
+                                            width="100%"
+                                            selectedKey="PENDING_APPROVAL"
+                                            change=".onFilterChange">
+
+                                            <items>
+                                                <core:Item
+                                                    key="ALL"
+                                                    text="All Statuses" />
+
+                                                <core:Item
+                                                    key="PENDING_APPROVAL"
+                                                    text="Pending Approval" />
+
+                                                <core:Item
+                                                    key="APPROVED"
+                                                    text="Approved" />
+
+                                                <core:Item
+                                                    key="REJECTED"
+                                                    text="Rejected" />
+                                            </items>
+
+                                        </Select>
+                                    </VBox>
+
+                                    <!-- Reset -->
+                                    <VBox
+                                        class="sapUiSmallMarginBottom">
+
+                                        <Button
+                                            text="Reset Filters"
+                                            icon="sap-icon://reset"
+                                            type="Transparent"
+                                            press=".onResetFilters" />
+
+                                    </VBox>
+
+                                </HBox>
+                            </VBox>
+                        </VBox>
+
+                        <!-- Transfer Table Header -->
+                        <Toolbar design="Transparent">
+                            <Title
+                                text="Transfer Request List"
+                                level="H3" />
+                        </Toolbar>
+
+                        <!-- Transfer Approval Table -->
+                        <Table
+                            id="approvalTable"
+                            items="{/TransferRequests}"
+                            growing="true"
+                            growingScrollToLoad="true"
+                            growingThreshold="10"
+                            updateFinished=".onApprovalsUpdateFinished"
+                            noDataText="No transfer requests found"
+                            alternateRowColors="true"
+                            width="100%"
+                            fixedLayout="false">
+
+                            <columns>
+
+                                <Column
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true">
+                                    <Text text="Transfer Number" />
+                                </Column>
+
+                                <Column
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true">
+                                    <Text text="Source Plant" />
+                                </Column>
+
+                                <Column
+                                    minScreenWidth="Desktop"
+                                    demandPopin="true">
+                                    <Text text="Source Storage Location" />
+                                </Column>
+
+                                <Column
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true">
+                                    <Text text="Destination Plant" />
+                                </Column>
+
+                                <Column
+                                    minScreenWidth="Desktop"
+                                    demandPopin="true">
+                                    <Text text="Destination Storage Location" />
+                                </Column>
+
+                                <Column width="11rem">
+                                    <Text text="Status" />
+                                </Column>
+
+                                <Column
+                                    width="10rem"
+                                    hAlign="Center">
+                                    <Text text="Action" />
+                                </Column>
+
+                            </columns>
+
+                            <items>
+                                <ColumnListItem
+                                    vAlign="Middle"
+                                    type="Inactive">
+
+                                    <cells>
+
+                                        <Text
+                                            text="{transferNumber}"
+                                            wrapping="false" />
+
+                                        <Text
+                                            text="{sourcePlant_ID}"
+                                            wrapping="true" />
+
+                                        <Text
+                                            text="{sourceStorageLocation_ID}"
+                                            wrapping="true" />
+
+                                        <Text
+                                            text="{destinationPlant_ID}"
+                                            wrapping="true" />
+
+                                        <Text
+                                            text="{destinationStorageLocation_ID}"
+                                            wrapping="true" />
+
+                                        <ObjectStatus
+                                            text="{status}"
+                                           
+                                             />
+
+                                        <Button
+                                            text="View Details"
+                                            icon="sap-icon://detail-view"
+                                            type="Emphasized"
+                                            press=".onViewDetails" />
+
+                                    </cells>
+
+                                </ColumnListItem>
+                            </items>
+
+                        </Table>
+
+                    </content>
+                </Panel>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

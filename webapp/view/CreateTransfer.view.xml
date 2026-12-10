@@ -1,0 +1,162 @@
+
+<mvc:View
+    controllerName="interplant.stock.storemanager.storemanager.controller.CreateTransfer"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Create Transfer Request"
+        showNavButton="true"
+        navButtonPress=".onBack"
+        class="sapUiResponsiveContentPadding">
+
+        <content>
+
+            <VBox
+                width="100%"
+                class="sapUiSmallMarginBottom">
+
+                <!-- Welcome Section -->
+
+                <VBox class="sapUiSmallMarginBottom">
+
+                    <Title
+                        text="Create Inter-Plant Transfer"
+                        level="H2"/>
+
+                    <Text
+                        text="Create a stock transfer request by selecting the source and destination plants and storage locations."
+                        class="sapUiTinyMarginTop"/>
+
+                </VBox>
+
+                <!-- Information Strip -->
+
+                <MessageStrip
+                    text="Select different source and destination plants and their respective storage locations to create a transfer request."
+                    type="Information"
+                    showIcon="true"
+                    showCloseButton="false"
+                    class="sapUiSmallMarginBottom"/>
+
+                <!-- Transfer Details -->
+
+                <Title
+                    text="Transfer Details"
+                    level="H3"
+                    class="sapUiSmallMarginBottom"/>
+
+                <FlexBox
+                    width="100%"
+                    justifyContent="Center"
+                    alignItems="Start">
+
+                    <Panel
+                        headerText="Inter-Plant Transfer Information"
+                        expandable="false"
+                        width="40rem"
+                        class="sapUiSmallMarginBottom">
+
+                        <content>
+
+                            <VBox
+                                class="sapUiSmallMargin"
+                                width="auto">
+
+                                <!-- Source Location -->
+
+                                <Title
+                                    text="Source Location"
+                                    level="H4"
+                                    class="sapUiTinyMarginBottom"/>
+
+                                <Label
+                                    text="Source Plant"
+                                    required="true"/>
+
+                                <Select
+                                    id="sourcePlant"
+                                    width="100%"
+                                    forceSelection="false"
+                                    autoAdjustWidth="false"
+                                    change=".onSourcePlantChange"
+                                    class="transferSelect sapUiTinyMarginBottom"/>
+
+                                <Label
+                                    text="Source Storage Location"
+                                    required="true"
+                                    class="sapUiTinyMarginTop"/>
+
+                                <Select
+                                    id="sourceStorage"
+                                    width="100%"
+                                    forceSelection="false"
+                                    autoAdjustWidth="false"
+                                    class="transferSelect"/>
+
+                                <!-- Destination Location -->
+
+                                <Title
+                                    text="Destination Location"
+                                    level="H4"
+                                    class="sapUiMediumMarginTop sapUiTinyMarginBottom"/>
+
+                                <Label
+                                    text="Destination Plant"
+                                    required="true"/>
+
+                                <Select
+                                    id="destinationPlant"
+                                    width="100%"
+                                    forceSelection="false"
+                                    autoAdjustWidth="false"
+                                    change=".onDestinationPlantChange"
+                                    class="transferSelect sapUiTinyMarginBottom"/>
+
+                                <Label
+                                    text="Destination Storage Location"
+                                    required="true"
+                                    class="sapUiTinyMarginTop"/>
+
+                                <Select
+                                    id="destinationStorage"
+                                    width="100%"
+                                    forceSelection="false"
+                                    autoAdjustWidth="false"
+                                    class="transferSelect"/>
+
+                                <!-- Action Buttons -->
+
+                               <HBox
+    justifyContent="Center"
+    alignItems="Center"
+    class="sapUiSmallMarginTop">
+
+    <Button
+        text="Create Draft"
+        type="Emphasized"
+        press=".onCreateTransfer"
+        class="sapUiTinyMarginEnd"/>
+
+    <Button
+        text="Clear"
+        press=".onClear"/>
+
+</HBox>
+                            </VBox>
+
+                        </content>
+
+                    </Panel>
+
+                </FlexBox>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

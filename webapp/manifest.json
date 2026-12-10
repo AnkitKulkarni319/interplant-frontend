@@ -1,0 +1,207 @@
+
+{
+  "_version": "1.90.0",
+  "sap.app": {
+    "id": "interplant.stock.storemanager.storemanager",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.34.0",
+      "toolsId": "3889d79a-3ee1-492e-958b-debde1390399"
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "StoreManager-display": {
+          "semanticObject": "StoreManager",
+          "action": "display",
+          "title": "{{StoreManager-display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    },
+    "dataSources": {
+      "transferService": {
+        "uri": "/odata/v4/transfer/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      },
+      "inventoryService": {
+        "uri": "/odata/v4/inventory/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.154.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.tnt": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "": {
+        "dataSource": "transferService",
+        "preload": true,
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true
+        }
+      },
+      "inventory": {
+        "dataSource": "inventoryService",
+        "preload": true,
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true
+        }
+      },
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "interplant.stock.storemanager.storemanager.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "interplant.stock.storemanager.storemanager.view",
+        "async": true
+      },
+      "routes": [
+        {
+          "name": "StoreManagerHome",
+          "pattern": "",
+          "target": "StoreManagerHome"
+        },
+        {
+    "name": "TransferItems",
+    "pattern": "transferItems/{transferId}",
+    "target": "TransferItems"
+},
+        {
+          "name": "CreateTransfer",
+          "pattern": "createTransfer",
+          "target": "CreateTransfer"
+        },
+        {
+          "name": "MyTransferRequests",
+          "pattern": "myTransferRequests",
+          "target": "MyTransferRequests"
+        },
+        {
+          "name": "TransferApprovals",
+          "pattern": "transferApprovals",
+          "target": "TransferApprovals"
+        },
+        {
+          "name": "TransferTracking",
+          "pattern": "transferTracking",
+          "target": "TransferTracking"
+        },
+        {
+    "name": "TransferApprovalDetails",
+    "pattern": "transferApprovalDetails/{transferID}",
+    "target": "TransferApprovalDetails"
+},
+{
+  "name": "TransferTrackingDetails",
+  "pattern": "transferTrackingDetails/{transferID}",
+  "target": "TransferTrackingDetails"
+}
+      ],
+      "targets": {
+        "StoreManagerHome": {
+          "viewName": "StoreManagerHome",
+          "viewId": "StoreManagerHome"
+        },
+        "CreateTransfer": {
+          "viewName": "CreateTransfer",
+          "viewId": "CreateTransfer"
+        },
+        "MyTransferRequests": {
+          "viewName": "MyTransferRequests",
+          "viewId": "MyTransferRequests"
+        },
+        "TransferApprovals": {
+          "viewName": "TransferApprovals",
+          "viewId": "TransferApprovals"
+        },
+        "TransferTracking": {
+          "viewName": "TransferTracking",
+          "viewId": "TransferTracking"
+        },
+        "TransferItems": {
+    "viewName": "TransferItems",
+    "viewId": "TransferItems"
+},
+"TransferApprovalDetails": {
+    "viewName": "TransferApprovalDetails",
+    "viewId": "TransferApprovalDetails"
+},
+"TransferTrackingDetails": {
+  "viewName": "TransferTrackingDetails",
+  "viewId": "TransferTrackingDetails"
+}
+      }
+    },
+    "rootView": {
+      "viewName": "interplant.stock.storemanager.storemanager.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

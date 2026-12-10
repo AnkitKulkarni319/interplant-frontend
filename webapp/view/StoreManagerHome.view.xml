@@ -1,0 +1,283 @@
+
+<mvc:View
+    controllerName="interplant.stock.storemanager.storemanager.controller.StoreManagerHome"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Store Manager Dashboard"
+        class="sapUiResponsiveContentPadding">
+
+        <content>
+
+            <VBox
+                width="100%"
+                class="sapUiMediumMarginBottom">
+
+                <!-- Welcome Section -->
+
+                <VBox class="sapUiMediumMarginBottom">
+
+                    <Title
+                        text="Welcome to Store Manager Operations"
+                        level="H2"/>
+
+                    <Text
+                        text="Create, review and track inter-plant stock transfer requests from one place."
+                        class="sapUiSmallMarginTop"/>
+
+                </VBox>
+
+                <!-- Information Strip -->
+
+                <MessageStrip
+                    text="Use the dashboard to create transfer requests, manage approvals and monitor transfer progress."
+                    type="Information"
+                    showIcon="true"
+                    showCloseButton="false"
+                    class="sapUiSmallMarginBottom"/>
+
+                <!-- Operational Overview -->
+
+                <Title
+                    text="Operational Overview"
+                    level="H3"
+                    class="sapUiMediumMarginBottom"/>
+
+                <FlexBox
+                    direction="Row"
+                    wrap="Wrap"
+                    justifyContent="Start"
+                    alignItems="Stretch"
+                    width="100%">
+
+                    <!-- Create Transfer -->
+
+                    <GenericTile
+                        header="Create Transfer"
+                        subheader="Transfer Creation"
+                        frameType="OneByOne"
+                        width="15rem"
+                        press=".onCreateTransfer"
+                        class="sapUiTinyMargin">
+
+                        <tileContent>
+                            <TileContent footer="Create Transfer Request">
+                                <content>
+                                    <VBox alignItems="Center">
+                                        <core:Icon
+                                            src="sap-icon://add-document"
+                                            size="2.5rem"
+                                            color="#0A6ED1"/>
+                                    </VBox>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+
+                    </GenericTile>
+
+                    <!-- My Transfer Requests -->
+
+                    <GenericTile
+                        header="My Transfer Requests"
+                        subheader="Request Management"
+                        frameType="OneByOne"
+                        width="15rem"
+                        press=".onMyRequests"
+                        class="sapUiTinyMargin">
+
+                        <tileContent>
+                            <TileContent footer="Manage My Requests">
+                                <content>
+                                    <VBox alignItems="Center">
+                                        <core:Icon
+                                            src="sap-icon://list"
+                                            size="2.5rem"
+                                            color="#107E3E"/>
+                                    </VBox>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+
+                    </GenericTile>
+
+                    <!-- Transfer Approvals -->
+
+                    <GenericTile
+                        header="Transfer Approvals"
+                        subheader="Approval Management"
+                        frameType="OneByOne"
+                        width="15rem"
+                        press=".onApprovals"
+                        class="sapUiTinyMargin">
+
+                        <tileContent>
+                            <TileContent footer="Review Transfer Requests">
+                                <content>
+                                    <VBox alignItems="Center">
+                                        <core:Icon
+                                            src="sap-icon://approvals"
+                                            size="2.5rem"
+                                            color="#8055B5"/>
+                                    </VBox>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+
+                    </GenericTile>
+
+                    <!-- Transfer Tracking -->
+
+                    <GenericTile
+                        header="Transfer Tracking"
+                        subheader="Transfer Monitoring"
+                        frameType="OneByOne"
+                        width="15rem"
+                        press=".onTracking"
+                        class="sapUiTinyMargin">
+
+                        <tileContent>
+                            <TileContent footer="Monitor Transfer Progress">
+                                <content>
+                                    <VBox alignItems="Center">
+                                        <core:Icon
+                                            src="sap-icon://shipping-status"
+                                            size="2.5rem"
+                                            color="#0A6ED1"/>
+                                    </VBox>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+
+                    </GenericTile>
+
+                </FlexBox>
+
+                <!-- Workflow Section -->
+
+                <Title
+                    text="Stock Transfer Workflow"
+                    level="H3"
+                    class="sapUiLargeMarginTop sapUiMediumMarginBottom"/>
+
+                <Panel
+                    headerText="Inter-Plant Stock Transfer Process"
+                    expandable="false"
+                    class="sapUiSmallMarginBottom">
+
+                    <content>
+
+                        <VBox
+                            class="sapUiMediumMargin"
+                            width="auto">
+
+                            <!-- Stage 1 -->
+
+                            <HBox
+                                alignItems="Center"
+                                class="sapUiSmallMarginBottom">
+
+                                <core:Icon
+                                    src="sap-icon://add-document"
+                                    size="1.5rem"
+                                    color="#0A6ED1"
+                                    class="sapUiMediumMarginEnd"/>
+
+                                <VBox>
+                                    <Title
+                                        text="1. Create Transfer Request"
+                                        level="H5"/>
+
+                                    <Text
+                                        text="Create a stock transfer request by selecting the source and destination plants and required materials."/>
+
+                                </VBox>
+
+                            </HBox>
+
+                            <!-- Stage 2 -->
+
+                            <HBox
+                                alignItems="Center"
+                                class="sapUiSmallMarginBottom">
+
+                                <core:Icon
+                                    src="sap-icon://approvals"
+                                    size="1.5rem"
+                                    color="#0A6ED1"
+                                    class="sapUiMediumMarginEnd"/>
+
+                                <VBox>
+                                    <Title
+                                        text="2. Transfer Approval"
+                                        level="H5"/>
+
+                                    <Text
+                                        text="Review submitted transfer requests and approve or reject them."/>
+
+                                </VBox>
+
+                            </HBox>
+
+                            <!-- Stage 3 -->
+
+                            <HBox
+                                alignItems="Center"
+                                class="sapUiSmallMarginBottom">
+
+                                <core:Icon
+                                    src="sap-icon://database"
+                                    size="1.5rem"
+                                    color="#0A6ED1"
+                                    class="sapUiMediumMarginEnd"/>
+
+                                <VBox>
+                                    <Title
+                                        text="3. Stock Reservation"
+                                        level="H5"/>
+
+                                    <Text
+                                        text="Reserve available source plant stock for approved transfer requests."/>
+
+                                </VBox>
+
+                            </HBox>
+
+                            <!-- Stage 4 -->
+
+                            <HBox
+                                alignItems="Center">
+
+                                <core:Icon
+                                    src="sap-icon://shipping-status"
+                                    size="1.5rem"
+                                    color="#0A6ED1"
+                                    class="sapUiMediumMarginEnd"/>
+
+                                <VBox>
+                                    <Title
+                                        text="4. Transfer Tracking"
+                                        level="H5"/>
+
+                                    <Text
+                                        text="Monitor transfer progress from dispatch through destination goods receipt."/>
+
+                                </VBox>
+
+                            </HBox>
+
+                        </VBox>
+
+                    </content>
+
+                </Panel>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

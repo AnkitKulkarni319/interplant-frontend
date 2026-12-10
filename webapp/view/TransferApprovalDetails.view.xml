@@ -1,0 +1,210 @@
+
+<mvc:View
+    controllerName="interplant.stock.storemanager.storemanager.controller.TransferApprovalDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form">
+
+    <Page
+        title="Transfer Approval Details"
+        showNavButton="true"
+        navButtonPress=".onBack"
+        enableScrolling="true">
+
+        <content>
+            <VBox
+                class="sapUiResponsiveContentPadding"
+                width="100%">
+
+                <!-- Page Heading -->
+                <VBox class="sapUiSmallMarginBottom">
+                    <Title
+                        text="Transfer Approval Details"
+                        level="H1" />
+
+                    <Text
+                        text="Review transfer information and requested materials before taking action."
+                        wrapping="true"
+                        class="sapUiSmallMarginTop" />
+                </VBox>
+
+                <!-- Transfer Information -->
+                <Panel
+                    headerText="Transfer Information"
+                    class="sapUiSmallMarginBottom"
+                    backgroundDesign="Solid">
+
+                    <content>
+
+                        <f:SimpleForm
+                            editable="false"
+                            layout="ResponsiveGridLayout"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4"
+                            labelSpanS="12"
+                            adjustLabelSpan="false"
+                            emptySpanXL="0"
+                            emptySpanL="0"
+                            emptySpanM="0"
+                            emptySpanS="0"
+                            singleContainerFullSize="false">
+
+                            <f:content>
+
+                                <Label text="Transfer Number" />
+                                <Text
+                                    text="{approval>/transferNumber}"
+                                    wrapping="false" />
+
+                                <Label text="Source Plant" />
+                                <Text
+                                    text="{approval>/sourcePlant}"
+                                    wrapping="false" />
+
+                                <Label text="Source Storage Location" />
+                                <Text
+                                    text="{approval>/sourceStorageLocation}"
+                                    wrapping="false" />
+
+                                <Label text="Destination Plant" />
+                                <Text
+                                    text="{approval>/destinationPlant}"
+                                    wrapping="false" />
+
+                                <Label text="Destination Storage Location" />
+                                <Text
+                                    text="{approval>/destinationStorageLocation}"
+                                    wrapping="false" />
+
+                                <Label text="Status" />
+                                <ObjectStatus
+                                    text="{approval>/status}"
+                                     />
+
+                            </f:content>
+
+                        </f:SimpleForm>
+
+                    </content>
+                </Panel>
+
+                <!-- Requested Materials -->
+                <Panel
+                    headerText="Requested Materials"
+                    backgroundDesign="Solid">
+
+                    <content>
+
+                        <Table
+                            id="approvalItemsTable"
+                            items="{approvalItems>/items}"
+                            noDataText="No requested materials found"
+                            alternateRowColors="true"
+                            width="100%"
+                            fixedLayout="true">
+
+                            <columns>
+
+                                <Column width="9rem">
+                                    <Text text="Material Code" />
+                                </Column>
+
+                                <Column
+                                    width="17rem"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true">
+                                    <Text text="Material Description" />
+                                </Column>
+
+                                <Column
+                                    width="9rem"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true">
+                                    <Text text="Batch Number" />
+                                </Column>
+
+                                <Column
+                                    width="5rem"
+                                    hAlign="Center">
+                                    <Text text="UOM" />
+                                </Column>
+
+                                <Column
+                                    width="8rem"
+                                    hAlign="End">
+                                    <Text text="Requested Qty" />
+                                </Column>
+
+                            </columns>
+
+                            <items>
+                                <ColumnListItem
+                                    vAlign="Middle">
+
+                                    <cells>
+
+                                        <Text
+                                            text="{approvalItems>materialCode}"
+                                            wrapping="false" />
+
+                                        <Text
+                                            text="{approvalItems>materialDescription}"
+                                            wrapping="true" />
+
+                                        <Text
+                                            text="{approvalItems>batchNumber}"
+                                            wrapping="false" />
+
+                                        <Text
+                                            text="{approvalItems>uom}"
+                                            wrapping="false" />
+
+                                        <ObjectNumber
+                                            number="{approvalItems>requestedQty}"
+                                            emphasized="false" />
+
+                                    </cells>
+
+                                </ColumnListItem>
+                            </items>
+
+                        </Table>
+
+                    </content>
+                </Panel>
+
+                <!-- Approval Actions -->
+                <HBox
+                    justifyContent="End"
+                    alignItems="Center"
+                    wrap="Wrap"
+                    class="sapUiSmallMarginTop">
+
+                    <Button
+                        text="Approve Transfer"
+                        icon="sap-icon://accept"
+                        type="Accept"
+                        press=".onApprove"
+                        class="sapUiTinyMarginEnd sapUiTinyMarginBottom"
+                        visible="{= ${approval>/status} === 'PENDING_APPROVAL' }" />
+
+                    <Button
+                        text="Reject Transfer"
+                        icon="sap-icon://decline"
+                        type="Reject"
+                        press=".onReject"
+                        class="sapUiTinyMarginBottom"
+                        visible="{= ${approval>/status} === 'PENDING_APPROVAL' }" />
+
+                </HBox>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

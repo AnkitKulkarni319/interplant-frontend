@@ -1,0 +1,201 @@
+
+<mvc:View
+    controllerName="interplant.stock.storemanager.storemanager.controller.TransferItems"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        title="Transfer Items"
+        showNavButton="true"
+        navButtonPress=".onBack"
+        class="sapUiResponsiveContentPadding">
+
+        <content>
+            <VBox class="sapUiSmallMarginBottom">
+
+                <VBox class="sapUiSmallMarginBottom">
+                    <Title
+                        text="Manage Transfer Items"
+                        level="H2"/>
+
+                    <Text
+                        text="Select materials and batches, specify quantities and prepare your transfer request."
+                        class="sapUiTinyMarginTop"/>
+                </VBox>
+
+                <MessageStrip
+                    text="Only available stock from the source plant can be added to a draft transfer."
+                    type="Information"
+                    showIcon="true"
+                    showCloseButton="false"
+                    class="sapUiSmallMarginBottom"/>
+
+                <Title
+                    text="Add Material to Transfer"
+                    level="H3"
+                    class="sapUiSmallMarginBottom"/>
+
+                <FlexBox
+                    width="100%"
+                    justifyContent="Center"
+                    alignItems="Start">
+
+                    <Panel
+                        headerText="Material and Quantity Details"
+                        width="40rem"
+                        class="sapUiSmallMarginBottom">
+
+                        <content>
+                            <VBox class="sapUiSmallMargin">
+
+                                <Label text="Material" required="true"/>
+
+                                <Select
+                                    id="materialSelect"
+                                    width="100%"
+                                    change=".onMaterialChange"
+                                    forceSelection="false"/>
+
+                                <Label
+                                    text="Batch Number"
+                                    class="sapUiSmallMarginTop"
+                                    required="true"/>
+
+                                <Select
+                                    id="batchNumber"
+                                    width="100%"
+                                    change=".onBatchChange"
+                                    forceSelection="false"/>
+
+                                <Label
+                                    text="Available Quantity"
+                                    class="sapUiSmallMarginTop"/>
+
+                                <ObjectNumber
+                                    id="availableQty"
+                                    number="0.000"
+                                    unit=""/>
+
+                                <Label
+                                    text="Requested Quantity"
+                                    class="sapUiSmallMarginTop"
+                                    required="true"/>
+
+                                <Input
+                                    id="requestedQty"
+                                    type="Number"
+                                    placeholder="Enter requested quantity"
+                                    width="100%"/>
+
+                                <HBox
+                                    justifyContent="End"
+                                    class="sapUiSmallMarginTop">
+
+                                    <Button
+                                        id="addItemButton"
+                                        text="Add Item"
+                                        type="Emphasized"
+                                        icon="sap-icon://add"
+                                        press=".onAddItem"/>
+
+                                </HBox>
+
+                            </VBox>
+                        </content>
+
+                    </Panel>
+
+                </FlexBox>
+
+                <Toolbar class="sapUiSmallMarginTop">
+                    <Title
+                        text="Existing Transfer Items"
+                        level="H3"/>
+                </Toolbar>
+
+                <Table
+                    id="itemsTable"
+                    items="{items}"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    growingThreshold="20"
+                    updateFinished=".onItemsUpdateFinished"
+                    noDataText="No transfer items added yet">
+
+                    <columns>
+
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Material"/>
+                        </Column>
+
+                        <Column minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Batch Number"/>
+                        </Column>
+
+                        <Column hAlign="End">
+                            <Text text="Requested Qty"/>
+                        </Column>
+
+                        <Column hAlign="End" minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Dispatched Qty"/>
+                        </Column>
+
+                        <Column hAlign="End" minScreenWidth="Tablet" demandPopin="true">
+                            <Text text="Received Qty"/>
+                        </Column>
+
+                        <Column hAlign="Center" width="4rem">
+                            <Text text="Action"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+
+                                <Text
+                                    text="{
+                                        path: 'material_ID',
+                                        formatter: '.formatMaterialName'
+                                    }"/>
+
+                                <Text text="{batchNumber}"/>
+
+                                <ObjectNumber number="{requestedQty}"/>
+
+                                <ObjectNumber number="{dispatchedQty}"/>
+
+                                <ObjectNumber number="{receivedQty}"/>
+
+                                <Button
+                                    icon="sap-icon://delete"
+                                    type="Transparent"
+                                    tooltip="Delete item"
+                                    press=".onDeleteItem"/>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+                <Toolbar class="sapUiSmallMarginTop">
+                    <ToolbarSpacer/>
+
+                    <Button
+                        id="submitButton"
+                        text="Submit Transfer"
+                        type="Accept"
+                        icon="sap-icon://paper-plane"
+                        press=".onSubmitTransfer"
+                        visible="false"
+                        enabled="false"/>
+                </Toolbar>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

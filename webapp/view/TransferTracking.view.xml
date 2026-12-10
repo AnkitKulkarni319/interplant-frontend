@@ -1,0 +1,259 @@
+
+<mvc:View
+    controllerName="interplant.stock.storemanager.storemanager.controller.TransferTracking"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Transfer Tracking"
+        showNavButton="true"
+        navButtonPress=".onBack"
+        class="sapUiResponsiveContentPadding">
+
+        <content>
+            <VBox class="sapUiSmallMarginBottom">
+
+                <VBox class="sapUiSmallMarginBottom">
+                    <Title
+                        text="Track Inter-Plant Transfers"
+                        level="H2"/>
+
+                    <Text
+                        text="Monitor the status and progress of transfer requests between plants."
+                        class="sapUiTinyMarginTop"/>
+                </VBox>
+
+                <MessageStrip
+                    text="Use the filters below to find transfer requests by number, source plant, destination plant or status."
+                    type="Information"
+                    showIcon="true"
+                    showCloseButton="false"
+                    class="sapUiSmallMarginBottom"/>
+
+                <Toolbar>
+                    <Title
+                        text="Transfer Status Overview"
+                        level="H3"/>
+
+                    <ToolbarSpacer/>
+
+                    <Button
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        type="Transparent"
+                        press=".onRefresh"/>
+                </Toolbar>
+
+                <Panel
+                    headerText="Filter Transfer Requests"
+                    expandable="true"
+                    expanded="true"
+                    class="sapUiSmallMarginBottom">
+
+                    <content>
+                        <FlexBox
+                            wrap="Wrap"
+                            alignItems="End"
+                            renderType="Div"
+                            class="sapUiSmallMargin">
+
+                            <VBox
+                                width="18rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                <Label text="Search Transfer Number"/>
+
+                                <SearchField
+                                    id="searchTransfer"
+                                    width="100%"
+                                    placeholder="Enter transfer number"
+                                    liveChange=".onSearchTracking"/>
+                            </VBox>
+
+                            <VBox
+                                width="14rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                <Label text="Source Plant"/>
+
+                                <Select
+                                    id="filterSourcePlant"
+                                    width="100%"
+                                    selectedKey=""
+                                    change=".onFilterChange">
+
+                                    <core:Item
+                                        key=""
+                                        text="All Source Plants"/>
+                                </Select>
+                            </VBox>
+
+                            <VBox
+                                width="14rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                <Label text="Destination Plant"/>
+
+                                <Select
+                                    id="filterDestinationPlant"
+                                    width="100%"
+                                    selectedKey=""
+                                    change=".onFilterChange">
+
+                                    <core:Item
+                                        key=""
+                                        text="All Destination Plants"/>
+                                </Select>
+                            </VBox>
+
+                            <VBox
+                                width="13rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                <Label text="Status"/>
+
+                                <Select
+                                    id="filterStatus"
+                                    width="100%"
+                                    selectedKey=""
+                                    change=".onFilterChange">
+
+                                    <core:Item
+                                        key=""
+                                        text="All Statuses"/>
+
+                                    <core:Item
+                                        key="DRAFT"
+                                        text="Draft"/>
+
+                                    <core:Item
+                                        key="PENDING_APPROVAL"
+                                        text="Pending Approval"/>
+
+                                    <core:Item
+                                        key="APPROVED"
+                                        text="Approved"/>
+
+                                    <core:Item
+                                        key="REJECTED"
+                                        text="Rejected"/>
+
+                                    <core:Item
+                                        key="PICKING"
+                                        text="Picking"/>
+
+                                    <core:Item
+                                        key="DISPATCHED"
+                                        text="Dispatched"/>
+
+                                    <core:Item
+                                        key="RECEIVED"
+                                        text="Received"/>
+
+                                    <core:Item
+                                        key="CLOSED"
+                                        text="Closed"/>
+                                </Select>
+                            </VBox>
+
+                            <Button
+                                text="Reset Filters"
+                                icon="sap-icon://reset"
+                                type="Transparent"
+                                press=".onResetFilters"
+                                class="sapUiSmallMarginBottom"/>
+
+                        </FlexBox>
+                    </content>
+                </Panel>
+
+                <Table
+                    id="trackingTable"
+                    items="{/TransferRequests}"
+                    updateFinished=".onTrackingUpdateFinished"
+                    growing="true"
+                    growingScrollToLoad="true"
+                    growingThreshold="20"
+                    noDataText="No transfer requests found">
+
+                    <columns>
+                        <Column>
+                            <Text text="Transfer Number"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Source Plant"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Source Storage Location"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Destination Plant"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Destination Storage Location"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Status"/>
+                        </Column>
+
+                        <Column
+                            width="10rem"
+                            hAlign="Center">
+                            <Text text="Action"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{transferNumber}"/>
+
+                                <Text text="{sourcePlant_ID}"/>
+
+                                <Text text="{sourceStorageLocation_ID}"/>
+
+                                <Text text="{destinationPlant_ID}"/>
+
+                                <Text text="{destinationStorageLocation_ID}"/>
+
+                                <Text text="{status}"/>
+
+              
+<HBox
+    justifyContent="Center"
+    alignItems="Center"
+    wrap="Wrap">
+
+    <Button
+        text="View Details"
+        type="Transparent"
+        icon="sap-icon://display"
+        width="9rem"
+        press=".onViewDetails"/>
+
+    <Button
+        text="Close Transfer"
+        type="Accept"
+        icon="sap-icon://complete"
+        press=".onCloseTransfer"
+        class="sapUiTinyMarginBegin"/>
+
+</HBox>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+        </content>
+
+    </Page>
+</mvc:View>
