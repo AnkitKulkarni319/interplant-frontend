@@ -1,0 +1,82 @@
+
+<mvc:View
+    controllerName="warehouse.readonlyplanner.readonlyplanner.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt">
+
+    <tnt:ToolPage id="toolPage" sideExpanded="true">
+
+        <tnt:header>
+            <tnt:ToolHeader>
+
+                <Button
+                    icon="sap-icon://menu2"
+                    type="Transparent"
+                    press=".onToggleSideNavigation"/>
+
+                <Title
+                    text="Warehouse Inventory and Stock Transfer"
+                    level="H2"/>
+
+                <ToolbarSpacer/>
+
+                <Text
+                    text="ReadOnly Planner"
+                    class="sapUiTinyMarginEnd"/>
+
+            </tnt:ToolHeader>
+        </tnt:header>
+
+        <tnt:sideContent>
+            <tnt:SideNavigation id="sideNavigation">
+
+                <tnt:NavigationList itemSelect=".onItemSelect">
+
+                    <tnt:NavigationListItem
+                        text="Dashboard"
+                        icon="sap-icon://home"
+                        key="home"/>
+
+                    <tnt:NavigationListItem
+                        text="Stock Overview"
+                        icon="sap-icon://database"
+                        key="stockOverview"/>
+
+                    <tnt:NavigationListItem
+                        text="Stock Availability"
+                        icon="sap-icon://product"
+                        key="stockAvailability"/>
+
+                    <tnt:NavigationListItem
+                        text="Low Stock Monitoring"
+                        icon="sap-icon://alert"
+                        key="lowStock"/>
+
+                    <tnt:NavigationListItem
+                        text="Stock Movement History"
+                        icon="sap-icon://history"
+                        key="stockMovements"/>
+
+                    <tnt:NavigationListItem
+                        text="Reservation Overview"
+                        icon="sap-icon://locked"
+                        key="reservations"/>
+
+                    <tnt:NavigationListItem
+                        text="Transfer Monitoring"
+                        icon="sap-icon://shipping-status"
+                        key="transferMonitoring"/>
+
+                </tnt:NavigationList>
+
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+
+        <tnt:mainContents>
+            <App id="app"/>
+        </tnt:mainContents>
+
+    </tnt:ToolPage>
+
+</mvc:View>

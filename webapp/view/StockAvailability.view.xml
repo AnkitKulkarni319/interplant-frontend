@@ -1,0 +1,281 @@
+<mvc:View
+    controllerName="warehouse.readonlyplanner.readonlyplanner.controller.StockAvailability"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
+
+    <Page
+        title="Stock Availability"
+        class="sapUiResponsiveContentPadding">
+
+        <content>
+
+            <VBox
+                width="100%"
+                class="sapUiMediumMarginBottom">
+
+                <VBox class="sapUiTinyMarginBottom">
+
+                    <Title
+                        text="Stock Availability"
+                        level="H2"/>
+
+                    <Text
+                        text="Check usable stock after accounting for reservations."
+                        class="sapUiSmallMarginTop"/>
+
+                </VBox>
+
+                <Title
+                    text="Stock Summary"
+                    level="H3"
+                    class="sapUiTinyMarginBottom"/>
+
+                <layout:Grid
+                    defaultSpan="XL3 L3 M6 S12"
+                    hSpacing="1"
+                    vSpacing="0"
+                    width="100%">
+
+                    <VBox class="sapUiTinyMarginBottom">
+
+                        <Label text="Total Stock Records"/>
+
+                        <ObjectNumber
+                            number="{overview>/totalRecords}"
+                            emphasized="true"/>
+
+                    </VBox>
+
+                    <VBox class="sapUiTinyMarginBottom">
+
+                        <Label text="Available Quantity"/>
+
+                        <ObjectNumber
+                            number="{overview>/totalAvailable}"
+                            state="Success"
+                            emphasized="true"/>
+
+                    </VBox>
+
+                    <VBox class="sapUiTinyMarginBottom">
+
+                        <Label text="Zero Availability Records"/>
+
+                        <ObjectNumber
+                            number="{overview>/zeroRecords}"
+                            state="Warning"
+                            emphasized="true"/>
+
+                    </VBox>
+
+                </layout:Grid>
+
+                <Title
+                    text="Filter Stock Records"
+                    level="H3"
+                    class="sapUiTinyMarginTop sapUiTinyMarginBottom"/>
+
+                <HBox
+                    wrap="Wrap"
+                    alignItems="End"
+                    class="sapUiTinyMarginBottom">
+
+                    <VBox
+                        width="14rem"
+                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                        <Label
+                            text="Search Material / Batch"
+                            labelFor="availabilitySearch"
+                            class="sapUiTinyMarginBottom"/>
+
+                        <SearchField
+                            id="availabilitySearch"
+                            width="100%"
+                            liveChange=".onSearch"
+                            search=".onSearch"
+                            placeholder="Search material or batch"/>
+
+                    </VBox>
+
+                    <VBox
+                        width="14rem"
+                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                        <Label
+                            text="Storage Location"
+                            labelFor="storageFilter"
+                            class="sapUiTinyMarginBottom"/>
+
+                        <Select
+                            id="storageFilter"
+                            width="100%"
+                            forceSelection="false"
+                            change=".onFilterChange"
+                            items="{filters>/storageLocations}">
+
+                            <core:Item
+                                key="{filters>key}"
+                                text="{filters>text}"/>
+
+                        </Select>
+
+                    </VBox>
+
+                    <Button
+                        text="Reset Filters"
+                        icon="sap-icon://reset"
+                        type="Transparent"
+                        press=".onResetFilters"
+                        class="sapUiSmallMarginBottom"/>
+
+                </HBox>
+
+                <Toolbar
+                    class="sapUiTinyMarginTop sapUiTinyMarginBottom">
+
+                    <Title
+                        text="Available Stock Records"
+                        level="H3"/>
+
+                    <ToolbarSpacer/>
+
+                    <Button
+                        icon="sap-icon://refresh"
+                        text="Refresh"
+                        type="Transparent"
+                        press=".onRefresh"/>
+
+                </Toolbar>
+
+                <Table
+                    id="availabilityTable"
+                    width="100%"
+                    inset="false"
+                    fixedLayout="true"
+                    growing="true"
+                    growingThreshold="20"
+                    growingScrollToLoad="true"
+                    noDataText="No available stock records found."
+                    items="{stock>/results}">
+
+                    <columns>
+
+                        <Column width="16%">
+                            <Text text="Material"/>
+                        </Column>
+
+                        <Column width="12%">
+                            <Text text="Plant"/>
+                        </Column>
+
+                        <Column
+                            width="16%"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            popinDisplay="Inline">
+
+                            <Text text="Storage Location"/>
+
+                        </Column>
+
+                        <Column
+                            width="12%"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            popinDisplay="Inline">
+
+                            <Text text="Batch"/>
+
+                        </Column>
+
+                        <Column
+                            width="12%"
+                            hAlign="End">
+
+                            <Text text="Unrestricted"/>
+
+                        </Column>
+
+                        <Column
+                            width="12%"
+                            hAlign="End">
+
+                            <Text text="Reserved"/>
+
+                        </Column>
+
+                        <Column
+                            width="12%"
+                            hAlign="End">
+
+                            <Text text="Available"/>
+
+                        </Column>
+
+                        <Column
+                            width="18%"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            popinDisplay="Inline">
+
+                            <Text text="Availability Status"/>
+
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem type="Inactive">
+
+                            <cells>
+
+                                <Text
+                                    text="{stock>materialName}"
+                                    wrapping="false"/>
+
+                                <Text
+                                    text="{stock>plantName}"
+                                    wrapping="false"/>
+
+                                <Text
+                                    text="{stock>storageLocationName}"
+                                    wrapping="false"/>
+
+                                <Text
+                                    text="{stock>batchNumber}"
+                                    wrapping="false"/>
+
+                                <ObjectNumber
+                                    number="{stock>unrestrictedQty}"/>
+
+                                <ObjectNumber
+                                    number="{stock>reservedQty}"/>
+
+                                <ObjectNumber
+                                    number="{stock>availableQty}"
+                                    state="{stock>availabilityState}"/>
+
+                                <ObjectStatus
+                                    text="{stock>availabilityText}"
+                                    state="{stock>availabilityState}"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

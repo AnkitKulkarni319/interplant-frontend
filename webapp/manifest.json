@@ -1,0 +1,203 @@
+
+{
+  "_version": "1.90.0",
+  "sap.app": {
+    "id": "warehouse.readonlyplanner.readonlyplanner",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.34.0",
+      "toolsId": "6dc43b14-e196-46eb-aecc-c190fe660f96"
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "ReadOnlyPlanner-display": {
+          "semanticObject": "ReadOnlyPlanner",
+          "action": "display",
+          "title": "{{ReadOnlyPlanner-display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    },
+   "dataSources": {
+  "mainService": {
+    "uri": "/odata/v4/inventory/",
+    "type": "OData",
+    "settings": {
+      "odataVersion": "4.0"
+    }
+  },
+  "transferService": {
+    "uri": "/odata/v4/transfer/",
+    "type": "OData",
+    "settings": {
+      "odataVersion": "4.0"
+    }
+  }
+}
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.154.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.tnt": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+ "models": {
+  "": {
+    "dataSource": "mainService",
+    "preload": true,
+    "settings": {
+      "synchronizationMode": "None",
+      "operationMode": "Server",
+      "autoExpandSelect": true
+    }
+  },
+  "transfer": {
+    "dataSource": "transferService",
+    "preload": true,
+    "settings": {
+      "synchronizationMode": "None",
+      "operationMode": "Server",
+      "autoExpandSelect": true
+    }
+  },
+  "i18n": {
+    "type": "sap.ui.model.resource.ResourceModel",
+    "settings": {
+      "bundleName": "warehouse.readonlyplanner.readonlyplanner.i18n.i18n"
+    }
+  }
+},
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "warehouse.readonlyplanner.readonlyplanner.view",
+        "async": true,
+        "viewPath": "warehouse.readonlyplanner.readonlyplanner.view"
+      },
+      "routes": [
+        {
+          "name": "PlannerHome",
+          "pattern": ":?query:",
+          "target": ["PlannerHome"]
+        },
+        {
+          "name": "StockOverview",
+          "pattern": "StockOverview",
+          "target": "StockOverview"
+        },
+        {
+          "name": "StockAvailability",
+          "pattern": "StockAvailability",
+          "target": "StockAvailability"
+        },
+        {
+          "name": "LowStockMonitoring",
+          "pattern": "LowStockMonitoring",
+          "target": "LowStockMonitoring"
+        },
+        {
+          "name": "StockMovements",
+          "pattern": "StockMovements",
+          "target": "StockMovements"
+        },
+        {
+          "name": "ReservationOverview",
+          "pattern": "ReservationOverview",
+          "target": "ReservationOverview"
+        },
+        {
+          "name": "TransferMonitoring",
+          "pattern": "TransferMonitoring",
+          "target": "TransferMonitoring"
+        }
+      ],
+      "targets": {
+        "PlannerHome": {
+          "viewName": "PlannerHome",
+          "viewId": "PlannerHome"
+        },
+        "StockOverview": {
+          "viewName": "StockOverview",
+          "viewId": "StockOverview"
+        },
+        "StockAvailability": {
+          "viewName": "StockAvailability",
+          "viewId": "StockAvailability"
+        },
+        "LowStockMonitoring": {
+          "viewName": "LowStockMonitoring",
+          "viewId": "LowStockMonitoring"
+        },
+        "StockMovements": {
+          "viewName": "StockMovements",
+          "viewId": "StockMovements"
+        },
+        "ReservationOverview": {
+          "viewName": "ReservationOverview",
+          "viewId": "ReservationOverview"
+        },
+        "TransferMonitoring": {
+          "viewName": "TransferMonitoring",
+          "viewId": "TransferMonitoring"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "warehouse.readonlyplanner.readonlyplanner.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "warehousereadonlyplannerreadonlyplanner"
+  }
+}

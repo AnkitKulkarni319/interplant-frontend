@@ -1,0 +1,286 @@
+
+<mvc:View
+    controllerName="warehouse.readonlyplanner.readonlyplanner.controller.PlannerHome"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout">
+
+    <Page
+        title="Dashboard"
+        showHeader="true"
+        enableScrolling="true">
+
+        <content>
+            <VBox
+    class="sapUiContentPadding sapUiMediumMarginBegin"
+    width="auto">
+
+                <!-- Dashboard Heading -->
+                <HBox
+                    alignItems="Center"
+                    justifyContent="SpaceBetween"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox>
+                        <Title
+                            text="Warehouse Inventory Overview"
+                            level="H2"/>
+                        <Text
+                            text="Monitor stock levels, reservations and inter-plant transfers."/>
+                    </VBox>
+
+                    <ObjectStatus
+                        text="Read Only Access"
+                        state="Information"
+                        icon="sap-icon://locked"/>
+                </HBox>
+
+                <!-- KPI Tiles -->
+                <Title
+                    text="Operational Overview"
+                    level="H3"
+                    class="sapUiSmallMarginBottom"/>
+
+                <layout:Grid
+                    defaultSpan="XL3 L3 M6 S12"
+                    hSpacing="1"
+                    vSpacing="1"
+                    width="100%">
+
+                    <layout:content>
+
+                        <GenericTile
+                            header="Stock Records"
+                            subheader="Total inventory records"
+                            frameType="OneByOne"
+                            press=".onNavigateToStockOverview">
+
+                            <TileContent>
+                                <NumericContent
+                                    value="{dashboard>/stockRecords}"
+                                    icon="sap-icon://database"/>
+                            </TileContent>
+                        </GenericTile>
+
+                        <GenericTile
+                            header="Low Stock Materials"
+                            subheader="Materials requiring attention"
+                            frameType="OneByOne"
+                            press=".onNavigateToLowStock">
+
+                            <TileContent>
+                                <NumericContent
+                                    value="{dashboard>/lowStockMaterials}"
+                                    icon="sap-icon://alert"
+                                    valueColor="Critical"/>
+                            </TileContent>
+                        </GenericTile>
+
+                        <GenericTile
+                            header="Transfer Requests"
+                            subheader="Total transfer requests"
+                            frameType="OneByOne"
+                            press=".onNavigateToTransferMonitoring">
+
+                            <TileContent>
+                                <NumericContent
+                                    value="{dashboard>/transferRequests}"
+                                    icon="sap-icon://shipping-status"/>
+                            </TileContent>
+                        </GenericTile>
+
+                        <GenericTile
+                            header="Pending Approvals"
+                            subheader="Awaiting approval"
+                            frameType="OneByOne"
+                            press=".onNavigateToTransferMonitoring">
+
+                            <TileContent>
+                                <NumericContent
+                                    value="{dashboard>/pendingApprovals}"
+                                    icon="sap-icon://pending"
+                                    valueColor="Critical"/>
+                            </TileContent>
+                        </GenericTile>
+
+                    </layout:content>
+                </layout:Grid>
+
+                <MessageStrip
+                    text="Read-only access: You can monitor inventory and transfer information but cannot make changes."
+                    type="Information"
+                    showIcon="true"
+                    showCloseButton="false"
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+
+                <!-- Inventory Summary -->
+                <Panel
+                    headerText="Inventory Summary"
+                    expandable="false"
+                    class="sapUiSmallMarginBottom">
+
+                    <content>
+                        <layout:Grid
+                            defaultSpan="XL3 L3 M6 S12"
+                            hSpacing="1"
+                            vSpacing="1">
+
+                            <layout:content>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    alignItems="Center">
+                                    <ObjectNumber
+                                        number="{dashboard>/unrestrictedStock}"
+                                        unit="Qty"
+                                        emphasized="true"/>
+                                    <Text text="Unrestricted Stock"/>
+                                </VBox>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    alignItems="Center">
+                                    <ObjectNumber
+                                        number="{dashboard>/reservedStock}"
+                                        unit="Qty"
+                                        emphasized="true"/>
+                                    <Text text="Reserved Stock"/>
+                                </VBox>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    alignItems="Center">
+                                    <ObjectNumber
+                                        number="{dashboard>/qualityStock}"
+                                        unit="Qty"
+                                        emphasized="true"/>
+                                    <Text text="Quality Stock"/>
+                                </VBox>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    alignItems="Center">
+                                    <ObjectNumber
+                                        number="{dashboard>/blockedStock}"
+                                        unit="Qty"
+                                        emphasized="true"/>
+                                    <Text text="Blocked Stock"/>
+                                </VBox>
+
+                            </layout:content>
+                        </layout:Grid>
+                    </content>
+                </Panel>
+
+                <!-- Transfer Status Overview -->
+                <Panel
+                    headerText="Transfer Status Overview"
+                    expandable="false">
+
+                    <content>
+                        <layout:Grid
+                            defaultSpan="XL3 L3 M6 S12"
+                            hSpacing="1"
+                            vSpacing="1">
+
+                            <layout:content>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    alignItems="Center">
+                                    <ObjectNumber
+                                        number="{dashboard>/draftTransfers}"
+                                        emphasized="true"/>
+                                    <Text text="Draft"/>
+                                </VBox>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    alignItems="Center">
+                                    <ObjectNumber
+                                        number="{dashboard>/pendingTransfers}"
+                                        emphasized="true"/>
+                                    <Text text="Pending Approval"/>
+                                </VBox>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    alignItems="Center">
+                                    <ObjectNumber
+                                        number="{dashboard>/approvedTransfers}"
+                                        emphasized="true"/>
+                                    <Text text="Approved"/>
+                                </VBox>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    alignItems="Center">
+                                    <ObjectNumber
+                                        number="{dashboard>/pickingTransfers}"
+                                        emphasized="true"/>
+                                    <Text text="Picking"/>
+                                </VBox>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    alignItems="Center">
+                                    <ObjectNumber
+                                        number="{dashboard>/dispatchedTransfers}"
+                                        emphasized="true"/>
+                                    <Text text="Dispatched"/>
+                                </VBox>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    alignItems="Center">
+                                    <ObjectNumber
+                                        number="{dashboard>/partiallyDispatchedTransfers}"
+                                        emphasized="true"/>
+                                    <Text text="Partially Dispatched"/>
+                                </VBox>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    alignItems="Center">
+                                    <ObjectNumber
+                                        number="{dashboard>/partiallyReceivedTransfers}"
+                                        emphasized="true"/>
+                                    <Text text="Partially Received"/>
+                                </VBox>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    alignItems="Center">
+                                    <ObjectNumber
+                                        number="{dashboard>/receivedTransfers}"
+                                        emphasized="true"/>
+                                    <Text text="Received"/>
+                                </VBox>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    alignItems="Center">
+                                    <ObjectNumber
+                                        number="{dashboard>/closedTransfers}"
+                                        emphasized="true"/>
+                                    <Text text="Closed"/>
+                                </VBox>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    alignItems="Center">
+                                    <ObjectNumber
+                                        number="{dashboard>/rejectedTransfers}"
+                                        emphasized="true"/>
+                                    <Text text="Rejected"/>
+                                </VBox>
+
+                            </layout:content>
+                        </layout:Grid>
+                    </content>
+                </Panel>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

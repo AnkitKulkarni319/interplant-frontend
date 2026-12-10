@@ -1,0 +1,263 @@
+<mvc:View
+    controllerName="warehouse.readonlyplanner.readonlyplanner.controller.StockOverview"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
+
+    <Page
+        title="Stock Overview"
+        class="sapUiResponsiveContentPadding">
+
+        <content>
+
+            <VBox
+                width="100%"
+                class="sapUiMediumMarginBottom">
+
+                <VBox class="sapUiSmallMarginBottom">
+
+                    <Title
+                        text="Stock Overview"
+                        level="H2"/>
+
+                    <Text
+                        text="View current stock balances across plants and storage locations."
+                        class="sapUiSmallMarginTop"/>
+
+                </VBox>
+
+                <Title
+                    text="Stock Summary"
+                    level="H3"
+                    class="sapUiTinyMarginBottom"/>
+
+                <layout:Grid
+                    defaultSpan="XL3 L3 M6 S12"
+                    hSpacing="1"
+                    vSpacing="1"
+                    width="100%">
+
+                    <VBox class="sapUiTinyMarginBottom">
+
+                        <Label text="Total Stock Records"/>
+
+                        <ObjectNumber
+                            number="{overview>/totalRecords}"
+                            emphasized="true"/>
+
+                    </VBox>
+
+                    <VBox class="sapUiTinyMarginBottom">
+
+                        <Label text="Unique Materials"/>
+
+                        <ObjectNumber
+                            number="{overview>/totalMaterials}"
+                            emphasized="true"/>
+
+                    </VBox>
+
+                </layout:Grid>
+
+                <Title
+                    text="Filter Stock Records"
+                    level="H3"
+                    class="sapUiSmallMarginTop sapUiTinyMarginBottom"/>
+
+                <HBox
+                    wrap="Wrap"
+                    alignItems="End"
+                    class="sapUiTinyMarginBottom">
+
+                    <VBox
+                        width="14rem"
+                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                        <Label
+                            text="Material"
+                            labelFor="materialFilter"
+                            class="sapUiTinyMarginBottom"/>
+
+                        <Select
+                            id="materialFilter"
+                            width="100%"
+                            forceSelection="false"
+                            change=".onFilterChange"
+                            items="{filters>/materials}">
+
+                            <core:Item
+                                key="{filters>key}"
+                                text="{filters>text}"/>
+
+                        </Select>
+
+                    </VBox>
+
+                    <VBox
+                        width="14rem"
+                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                        <Label
+                            text="Storage Location"
+                            labelFor="storageFilter"
+                            class="sapUiTinyMarginBottom"/>
+
+                        <Select
+                            id="storageFilter"
+                            width="100%"
+                            forceSelection="false"
+                            change=".onFilterChange"
+                            items="{filters>/storageLocations}">
+
+                            <core:Item
+                                key="{filters>key}"
+                                text="{filters>text}"/>
+
+                        </Select>
+
+                    </VBox>
+
+                    <Button
+                        text="Reset Filters"
+                        icon="sap-icon://reset"
+                        type="Transparent"
+                        press=".onResetFilters"
+                        class="sapUiSmallMarginBottom"/>
+
+                </HBox>
+
+                <Toolbar
+                    class="sapUiSmallMarginTop sapUiTinyMarginBottom">
+
+                    <Title
+                        text="Stock Balance Records"
+                        level="H3"/>
+
+                    <ToolbarSpacer/>
+
+                    <Button
+                        icon="sap-icon://refresh"
+                        text="Refresh"
+                        type="Transparent"
+                        press=".onRefresh"/>
+
+                </Toolbar>
+
+                <Table
+                    id="stockTable"
+                    width="100%"
+                    inset="false"
+                    fixedLayout="true"
+                    growing="true"
+                    growingThreshold="20"
+                    growingScrollToLoad="true"
+                    noDataText="No stock records found."
+                    items="{stock>/results}">
+
+                    <columns>
+
+                        <Column width="20%">
+                            <Text text="Material"/>
+                        </Column>
+
+                        <Column width="15%">
+                            <Text text="Plant"/>
+                        </Column>
+
+                        <Column
+                            width="17%"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            popinDisplay="Inline">
+
+                            <Text text="Storage Location"/>
+
+                        </Column>
+
+                        <Column
+                            width="13%"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            popinDisplay="Inline">
+
+                            <Text text="Storage Bin"/>
+
+                        </Column>
+
+                        <Column
+                            width="13%"
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            popinDisplay="Inline">
+
+                            <Text text="Batch"/>
+
+                        </Column>
+
+                        <Column
+                            width="11%"
+                            hAlign="End">
+
+                            <Text text="Unrestricted"/>
+
+                        </Column>
+
+                        <Column
+                            width="11%"
+                            hAlign="End">
+
+                            <Text text="Reserved"/>
+
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem type="Inactive">
+
+                            <cells>
+
+                                <Text
+                                    text="{stock>materialName}"
+                                    wrapping="false"/>
+
+                                <Text
+                                    text="{stock>plantName}"
+                                    wrapping="false"/>
+
+                                <Text
+                                    text="{stock>storageLocationName}"
+                                    wrapping="false"/>
+
+                                <Text
+                                    text="{stock>storageBinName}"
+                                    wrapping="false"/>
+
+                                <Text
+                                    text="{stock>batchNumber}"
+                                    wrapping="false"/>
+
+                                <ObjectNumber
+                                    number="{stock>unrestrictedQty}"/>
+
+                                <ObjectNumber
+                                    number="{stock>reservedQty}"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

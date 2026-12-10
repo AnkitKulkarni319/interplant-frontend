@@ -1,0 +1,187 @@
+
+<mvc:View
+    controllerName="warehouse.readonlyplanner.readonlyplanner.controller.StockMovements"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Stock Movement History"
+        enableScrolling="true"
+        class="sapUiResponsiveContentPadding">
+
+        <content>
+            <VBox width="100%" class="sapUiSmallMarginBottom">
+
+                <VBox class="sapUiSmallMarginBottom">
+                    <Title
+                        text="Stock Movement History"
+                        level="H2"/>
+                    <Text
+                        text="View historical stock movement transactions across the inventory."/>
+                </VBox>
+
+                <MessageStrip
+                    text="This page provides a read-only history of inventory stock movement transactions. Select a record to view its material details."
+                    type="Information"
+                    showIcon="true"
+                    showCloseButton="false"
+                    class="sapUiSmallMarginBottom"/>
+
+                <!-- Movement Summary -->
+                <VBox class="sapUiSmallMarginBottom">
+                    <Label text="Total Movement Records"/>
+                    <ObjectNumber
+                        number="{movements>/totalRecords}"
+                        emphasized="true"/>
+                </VBox>
+
+                <!-- Search and Filters -->
+                <HBox
+                    width="100%"
+                    wrap="Wrap"
+                    alignItems="End"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox
+                        width="17rem"
+                        class="sapUiSmallMarginEnd sapUiTinyMarginBottom">
+
+                        <Label
+                            text="Search Movements"
+                            labelFor="movementSearch"/>
+
+                        <SearchField
+                            id="movementSearch"
+                            width="100%"
+                            placeholder="Search material, batch or reference..."
+                            liveChange=".onSearch"
+                            search=".onSearch"/>
+
+                    </VBox>
+
+                    <VBox
+                        width="14rem"
+                        class="sapUiSmallMarginEnd sapUiTinyMarginBottom">
+
+                        <Label
+                            text="Movement Type"
+                            labelFor="movementTypeFilter"/>
+
+                        <Select
+                            id="movementTypeFilter"
+                            width="100%"
+                            selectedKey="{movements>/selectedMovementType}"
+                            items="{movements>/movementTypes}"
+                            change=".onFilterChange">
+
+                            <core:Item
+                                key="{movements>key}"
+                                text="{movements>text}"/>
+
+                        </Select>
+
+                    </VBox>
+
+                    <VBox
+                        width="14rem"
+                        class="sapUiSmallMarginEnd sapUiTinyMarginBottom">
+
+                        <Label
+                            text="Stock Category"
+                            labelFor="stockCategoryFilter"/>
+
+                        <Select
+                            id="stockCategoryFilter"
+                            width="100%"
+                            selectedKey="{movements>/selectedStockCategory}"
+                            items="{movements>/stockCategories}"
+                            change=".onFilterChange">
+
+                            <core:Item
+                                key="{movements>key}"
+                                text="{movements>text}"/>
+
+                        </Select>
+
+                    </VBox>
+
+                    <Button
+                        text="Reset Filters"
+                        icon="sap-icon://clear-filter"
+                        type="Transparent"
+                        press=".onResetFilters"
+                        class="sapUiSmallMarginEnd sapUiTinyMarginBottom"/>
+
+                    <Button
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        type="Transparent"
+                        press=".onRefresh"
+                        class="sapUiTinyMarginBottom"/>
+
+                </HBox>
+
+                <!-- Movement Records -->
+                <Toolbar class="sapUiTinyMarginBottom">
+                    <Title
+                        text="Movement Records"
+                        level="H3"/>
+                    <ToolbarSpacer/>
+                    <Text
+                        text="{movements>/totalRecords} Records"/>
+                </Toolbar>
+
+                <Table
+                    id="movementTable"
+                    width="100%"
+                    inset="false"
+                    fixedLayout="true"
+                    growing="true"
+                    growingThreshold="20"
+                    growingScrollToLoad="true"
+                    noDataText="No stock movement records found."
+                    items="{movements>/results}">
+
+                    <columns>
+
+                        <Column width="25%">
+                            <Text text="Movement Type"/>
+                        </Column>
+
+                        <Column width="25%">
+                            <Text text="Stock Category"/>
+                        </Column>
+
+                        <Column width="30%">
+                            <Text text="Reference Number"/>
+                        </Column>
+
+                        <Column width="20%">
+                            <Text text="Quantity" textAlign="End"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            type="Active"
+                            press=".onMovementPress">
+
+                            <cells>
+                                <Text text="{movements>movementType}"/>
+                                <Text text="{movements>stockCategory}"/>
+                                <Text text="{movements>referenceNumber}"/>
+                                <ObjectNumber number="{movements>quantity}"/>
+                            </cells>
+
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+        </content>
+
+    </Page>
+</mvc:View>

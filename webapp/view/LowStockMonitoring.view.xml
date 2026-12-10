@@ -1,0 +1,164 @@
+
+<mvc:View
+    controllerName="warehouse.readonlyplanner.readonlyplanner.controller.LowStockMonitoring"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Low Stock Monitoring"
+        enableScrolling="true"
+        class="sapUiResponsiveContentPadding">
+
+        <content>
+            <VBox
+                width="100%"
+                class="sapUiMediumMarginBottom">
+
+                <VBox class="sapUiSmallMarginBottom">
+
+                    <Title
+                        text="Low Stock Monitoring"
+                        level="H2"
+                        class="sapUiTinyMarginBottom"/>
+
+                    <Text
+                        text="Monitor materials with low available stock across plants and storage locations."/>
+
+                </VBox>
+
+                <MessageStrip
+                    text="This page provides a read-only overview of low stock records returned by InventoryService."
+                    type="Information"
+                    showIcon="true"
+                    showCloseButton="false"
+                    class="sapUiSmallMarginBottom"/>
+
+                <Panel
+                    headerText="Low Stock Summary"
+                    expandable="false"
+                    class="sapUiSmallMarginBottom">
+
+                    <content>
+                        <HBox
+                            alignItems="Center"
+                            class="sapUiSmallMargin">
+
+                            <VBox>
+                                <Label text="Total Low Stock Records"/>
+
+                                <ObjectNumber
+                                    number="{lowStock>/totalRecords}"
+                                    state="Warning"
+                                    emphasized="true"/>
+                            </VBox>
+
+                        </HBox>
+                    </content>
+
+                </Panel>
+
+                <Toolbar class="sapUiSmallMarginBottom">
+
+                    <SearchField
+                        id="lowStockSearch"
+                        width="100%"
+                        placeholder="Search material or batch..."
+                        liveChange=".onSearch"/>
+
+                    <ToolbarSpacer/>
+
+                    <Button
+                        icon="sap-icon://refresh"
+                        text="Refresh"
+                        type="Transparent"
+                        press=".onRefresh"/>
+
+                </Toolbar>
+
+                <Panel
+                    headerText="Low Stock Records"
+                    expandable="false">
+
+                    <content>
+
+                        <Table
+                            id="lowStockTable"
+                            growing="true"
+                            growingThreshold="20"
+                            growingScrollToLoad="true"
+                            noDataText="No low stock records found."
+                            items="{lowStock>/results}">
+
+                            <columns>
+
+                                <Column>
+                                    <Text text="Material"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Plant"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Storage Location"/>
+                                </Column>
+
+                                <Column>
+                                    <Text text="Batch"/>
+                                </Column>
+
+                                <Column hAlign="End">
+                                    <Text text="Unrestricted"/>
+                                </Column>
+
+                                <Column hAlign="End">
+                                    <Text text="Reserved"/>
+                                </Column>
+
+                                <Column hAlign="End">
+                                    <Text text="Available"/>
+                                </Column>
+
+                            </columns>
+
+                            <items>
+                                <ColumnListItem type="Inactive">
+
+                                    <cells>
+
+                                        <Text text="{lowStock>materialName}"/>
+
+                                        <Text text="{lowStock>plantName}"/>
+
+                                        <Text text="{lowStock>storageLocationName}"/>
+
+                                        <Text text="{lowStock>batchNumber}"/>
+
+                                        <ObjectNumber
+                                            number="{lowStock>unrestrictedQty}"/>
+
+                                        <ObjectNumber
+                                            number="{lowStock>reservedQty}"/>
+
+                                        <ObjectNumber
+                                            number="{lowStock>availableQty}"
+                                            state="Warning"/>
+
+                                    </cells>
+
+                                </ColumnListItem>
+                            </items>
+
+                        </Table>
+
+                    </content>
+
+                </Panel>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>

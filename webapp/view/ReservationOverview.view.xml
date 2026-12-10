@@ -1,0 +1,140 @@
+
+<mvc:View
+    controllerName="warehouse.readonlyplanner.readonlyplanner.controller.ReservationOverview"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Reservation Overview"
+        enableScrolling="true">
+
+        <content>
+            <VBox class="sapUiMediumMargin">
+
+                <Title
+                    text="Reservation Overview"
+                    level="H2"
+                    class="sapUiSmallMarginBottom"/>
+
+                <Text
+                    text="Monitor inventory reservations and their current consumption status."
+                    class="sapUiSmallMarginBottom"/>
+
+                <!-- Reservation Summary -->
+                <HBox
+                    wrap="Wrap"
+                    class="sapUiSmallMarginBottom">
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Label text="Total Reservations"/>
+                        <ObjectNumber
+                            number="{reservation>/totalRecords}"/>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Label text="Active Reservations"/>
+                        <ObjectNumber
+                            number="{reservation>/activeRecords}"
+                            state="Success"/>
+                    </VBox>
+
+                    <VBox>
+                        <Label text="Released Reservations"/>
+                        <ObjectNumber
+                            number="{reservation>/releasedRecords}"
+                            state="Information"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- Reservation Records Toolbar -->
+                <Toolbar class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+
+                    <Title
+                        text="Reservation Records"
+                        level="H3"/>
+
+                    <ToolbarSpacer/>
+
+                    <SearchField
+                        id="reservationSearch"
+                        width="18rem"
+                        placeholder="Search reference or status..."
+                        liveChange=".onSearch"/>
+
+                    <Button
+                        icon="sap-icon://refresh"
+                        text="Refresh"
+                        type="Transparent"
+                        press=".onRefresh"/>
+
+                </Toolbar>
+
+                <!-- Reservation Table -->
+                <Table
+                    id="reservationTable"
+                    growing="true"
+                    growingThreshold="20"
+                    growingScrollToLoad="true"
+                    noDataText="No reservation records found."
+                    items="{reservation>/results}">
+
+                    <columns>
+
+                        <Column>
+                            <Text text="Requirement Reference"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Status"/>
+                        </Column>
+
+                        <Column hAlign="End">
+                            <Text text="Reserved Qty"/>
+                        </Column>
+
+                        <Column hAlign="End">
+                            <Text text="Released Qty"/>
+                        </Column>
+
+                        <Column hAlign="End">
+                            <Text text="Consumed Qty"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+                        <ColumnListItem type="Inactive">
+
+                            <cells>
+
+                                <Text
+                                    text="{reservation>requirementReference}"/>
+
+                                <ObjectStatus
+                                    text="{reservation>status}"
+                                    state="{reservation>statusState}"/>
+
+                                <ObjectNumber
+                                    number="{reservation>reservedQty}"/>
+
+                                <ObjectNumber
+                                    number="{reservation>releasedQty}"/>
+
+                                <ObjectNumber
+                                    number="{reservation>consumedQty}"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+        </content>
+
+    </Page>
+
+</mvc:View>
