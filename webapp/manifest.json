@@ -1,0 +1,188 @@
+
+{
+  "_version": "1.90.0",
+  "sap.app": {
+    "id": "interplant.inventorycontroller.inventorycontroller",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.34.0",
+      "toolsId": "38b2cfb3-0013-4818-9673-3715490b77e6"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/inventory/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "InventoryController-display": {
+          "semanticObject": "InventoryController",
+          "action": "display",
+          "title": "{{InventoryController-display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.154.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "interplant.inventorycontroller.inventorycontroller.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "interplant.inventorycontroller.inventorycontroller.view",
+        "async": true,
+        "viewPath": "interplant.inventorycontroller.inventorycontroller.view"
+      },
+      "routes": [
+        {
+          "name": "InventoryControllerHome",
+          "pattern": ":?query:",
+          "target": "InventoryControllerHome"
+        },
+        {
+          "name": "StockOverview",
+          "pattern": "StockOverview",
+          "target": "StockOverview"
+        },
+        {
+          "name": "LowStockMonitoring",
+          "pattern": "LowStockMonitoring",
+          "target": "LowStockMonitoring"
+        },
+        {
+          "name": "StockMovements",
+          "pattern": "StockMovements",
+          "target": "StockMovements"
+        },
+        {
+          "name": "ReservationOverview",
+          "pattern": "ReservationOverview",
+          "target": "ReservationOverview"
+        },
+        {
+          "name": "StockAdjustment",
+          "pattern": "stock-adjustment",
+          "target": "StockAdjustment"
+        },
+        {
+          "name": "ReverseStockMovement",
+          "pattern": "ReverseStockMovement",
+          "target": "ReverseStockMovement"
+        }
+      ],
+      "targets": {
+        "InventoryControllerHome": {
+          "id": "InventoryControllerHome",
+          "name": "InventoryControllerHome"
+        },
+        "StockOverview": {
+          "id": "StockOverview",
+          "name": "StockOverview"
+        },
+        "LowStockMonitoring": {
+          "id": "LowStockMonitoring",
+          "name": "LowStockMonitoring"
+        },
+        "StockMovements": {
+          "id": "StockMovements",
+          "name": "StockMovements"
+        },
+        "ReservationOverview": {
+          "id": "ReservationOverview",
+          "name": "ReservationOverview"
+        },
+        "StockAdjustment": {
+          "id": "StockAdjustment",
+          "name": "StockAdjustment"
+        },
+        "ReverseStockMovement": {
+          "id": "ReverseStockMovement",
+          "name": "ReverseStockMovement"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "interplant.inventorycontroller.inventorycontroller.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "interplantinventorycontrollerinventorycontroller"
+  }
+}

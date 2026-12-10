@@ -1,0 +1,79 @@
+
+<mvc:View
+    controllerName="interplant.inventorycontroller.inventorycontroller.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt">
+
+    <tnt:ToolPage id="toolPage" sideExpanded="true">
+
+        <tnt:header>
+            <tnt:ToolHeader>
+                <Button
+                    icon="sap-icon://menu2"
+                    type="Transparent"
+                    press=".onToggleSideNavigation"/>
+
+                <Title
+                    text="Warehouse Inventory and Stock Transfer"
+                    level="H2"/>
+
+                <ToolbarSpacer/>
+
+                <Text
+                    text="Inventory Controller"
+                    class="sapUiTinyMarginEnd"/>
+            </tnt:ToolHeader>
+        </tnt:header>
+
+        <tnt:sideContent>
+            <tnt:SideNavigation id="sideNavigation">
+                <tnt:NavigationList itemSelect=".onItemSelect">
+
+                    <tnt:NavigationListItem
+                        text="Home"
+                        icon="sap-icon://home"
+                        key="home"/>
+
+                    <tnt:NavigationListItem
+                        text="Stock Overview"
+                        icon="sap-icon://database"
+                        key="stockOverview"/>
+
+                    <tnt:NavigationListItem
+                        text="Low Stock Monitoring"
+                        icon="sap-icon://alert"
+                        key="lowStock"/>
+
+                    <tnt:NavigationListItem
+                        text="Stock Movement History"
+                        icon="sap-icon://history"
+                        key="stockMovements"/>
+
+                    <tnt:NavigationListItem
+                        text="Reservation Overview"
+                        icon="sap-icon://locked"
+                        key="reservations"/>
+
+                    <tnt:NavigationListItem
+                        text="Stock Adjustment"
+                        icon="sap-icon://edit"
+                        key="stockAdjustment"/>
+
+
+                        <tnt:NavigationListItem
+    text="Reverse Stock Movement"
+    icon="sap-icon://undo"
+    key="reverseStockMovement"/>
+
+                </tnt:NavigationList>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+
+        <tnt:mainContents>
+            <App id="app"/>
+        </tnt:mainContents>
+
+    </tnt:ToolPage>
+
+</mvc:View>

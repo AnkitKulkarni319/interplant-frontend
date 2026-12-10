@@ -1,0 +1,212 @@
+
+<mvc:View
+    controllerName="interplant.inventorycontroller.inventorycontroller.controller.StockOverview"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Stock Overview"
+        class="sapUiResponsiveContentPadding">
+
+        <content>
+            <VBox
+                width="100%"
+                class="sapUiMediumMarginBottom">
+
+                <VBox class="sapUiMediumMarginBottom">
+                    <Title
+                        text="Warehouse Stock Overview"
+                        level="H2"/>
+
+                    <Text
+                        text="View and monitor inventory quantities across plants and storage locations."
+                        class="sapUiSmallMarginTop"/>
+                </VBox>
+
+                <MessageStrip
+                    text="Monitor unrestricted and reserved stock quantities across your warehouses."
+                    type="Information"
+                    showIcon="true"
+                    showCloseButton="false"
+                    class="sapUiSmallMarginBottom"/>
+
+                <Title
+                    text="Stock Records"
+                    level="H3"
+                    class="sapUiMediumMarginBottom"/>
+
+                <Table
+                    id="stockTable"
+                    items="{/StockBalances}"
+                    growing="true"
+                    growingThreshold="20"
+                    growingScrollToLoad="true"
+                    inset="false"
+                    width="100%"
+                    fixedLayout="false"
+                    autoPopinMode="true"
+                    contextualWidth="Auto"
+                    popinLayout="GridSmall"
+                    noDataText="No stock records available">
+<headerToolbar>
+    <OverflowToolbar>
+        <Title
+            text="Inventory Details"
+            level="H4"/>
+
+        <ToolbarSpacer/>
+
+        <Button
+            text="Refresh"
+            icon="sap-icon://synchronize"
+            type="Transparent"
+            press=".onRefresh"/>
+
+        <Button
+            id="filterToggleButton"
+            text="Hide Filters"
+            icon="sap-icon://filter"
+            type="Transparent"
+            press=".onToggleFilters"/>
+    </OverflowToolbar>
+</headerToolbar>
+
+                    <infoToolbar>
+                        <Toolbar
+                            id="stockFilterToolbar"
+                            visible="true"
+                            design="Transparent"
+                            height="auto">
+
+                            <VBox
+                                width="100%"
+                                class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+
+                                <FlexBox
+                                    width="100%"
+                                    direction="Row"
+                                    wrap="Wrap"
+                                    alignItems="End"
+                                    justifyContent="Start">
+
+                                    <VBox
+                                        width="14rem"
+                                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                        <Label
+                                            text="Material"
+                                            class="sapUiTinyMarginBottom"/>
+
+                                        <Select
+                                            id="materialFilter"
+                                            width="100%"
+                                            selectedKey=""
+                                            change=".onFilterChange"
+                                            forceSelection="false"
+                                            items="{/Materials}">
+
+                                            <core:Item
+                                                key="{ID}"
+                                                text="{description}"/>
+                                        </Select>
+                                    </VBox>
+
+                                    <VBox
+                                        width="14rem"
+                                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                        <Label
+                                            text="Storage Location"
+                                            class="sapUiTinyMarginBottom"/>
+
+                                        <Select
+                                            id="storageLocationFilter"
+                                            width="100%"
+                                            selectedKey=""
+                                            change=".onFilterChange"
+                                            forceSelection="false"
+                                            items="{/StorageLocations}">
+
+                                            <core:Item
+                                                key="{ID}"
+                                                text="{locationName}"/>
+                                        </Select>
+                                    </VBox>
+
+                                    <VBox class="sapUiSmallMarginBottom">
+                                        <Button
+                                            text="Reset Filters"
+                                            icon="sap-icon://refresh"
+                                            type="Transparent"
+                                            press=".onResetFilters"/>
+                                    </VBox>
+
+                                </FlexBox>
+                            </VBox>
+                        </Toolbar>
+                    </infoToolbar>
+
+                    <columns>
+                        <Column width="12rem" importance="High">
+                            <Text text="Material"/>
+                        </Column>
+
+                        <Column width="10rem" importance="High">
+                            <Text text="Plant"/>
+                        </Column>
+
+                        <Column width="11rem" importance="High">
+                            <Text text="Storage Location"/>
+                        </Column>
+
+                        <Column width="8rem" hAlign="End" importance="High">
+                            <Text text="Unrestricted"/>
+                        </Column>
+
+                        <Column width="7rem" hAlign="End" importance="Medium">
+                            <Text text="Reserved"/>
+                        </Column>
+
+                        <Column width="7rem" hAlign="End" importance="High">
+                            <Text text="Available"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem vAlign="Middle">
+                            <cells>
+                                <Text
+                                    text="{material/description}"
+                                    wrapping="true"/>
+
+                                <Text
+                                    text="{plant/plantName}"
+                                    wrapping="true"/>
+
+                                <Text
+                                    text="{storageLocation/locationName}"
+                                    wrapping="true"/>
+
+                                <ObjectNumber number="{unrestrictedQty}"/>
+
+                                <ObjectNumber number="{reservedQty}"/>
+
+                                <ObjectNumber
+                                    number="{
+                                        parts: [
+                                            { path: 'unrestrictedQty' },
+                                            { path: 'reservedQty' }
+                                        ],
+                                        formatter: '.formatAvailableQuantity'
+                                    }"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

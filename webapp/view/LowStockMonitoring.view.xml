@@ -1,0 +1,123 @@
+
+<mvc:View
+    controllerName="interplant.inventorycontroller.inventorycontroller.controller.LowStockMonitoring"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        title="Low Stock Monitoring"
+        showNavButton="false"
+        class="sapUiResponsiveContentPadding">
+
+        <content>
+            <VBox width="100%">
+
+                <VBox class="sapUiSmallMarginBottom">
+                    <Title
+                        text="Low Stock Overview"
+                        level="H2"/>
+
+                    <Text
+                        text="Monitor materials that have reached or fallen below their reorder level."
+                        class="sapUiTinyMarginTop"/>
+                </VBox>
+
+                <Table
+                    id="lowStockTable"
+                    items="{lowStock>/items}"
+                    growing="true"
+                    growingThreshold="20"
+                    growingScrollToLoad="true"
+                    inset="false"
+                    width="100%"
+                    fixedLayout="false"
+                    autoPopinMode="true"
+                    contextualWidth="Auto"
+                    popinLayout="GridSmall"
+                    noDataText="No low-stock materials found">
+
+                    <headerToolbar>
+                        <OverflowToolbar>
+
+                            <Title
+                                text="Low Stock Records"
+                                level="H4"/>
+
+                            <ToolbarSpacer/>
+
+                            <Button
+                                text="Refresh"
+                                icon="sap-icon://refresh"
+                                type="Transparent"
+                                press=".onRefresh"/>
+
+                        </OverflowToolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column width="12rem" importance="High">
+                            <Text text="Material"/>
+                        </Column>
+
+                        <Column width="9rem" importance="High">
+                            <Text text="Plant"/>
+                        </Column>
+
+                        <Column width="11rem" importance="Medium">
+                            <Text text="Storage Location"/>
+                        </Column>
+
+                        <Column width="8rem" hAlign="End" importance="Medium">
+                            <Text text="Reorder Level"/>
+                        </Column>
+
+                        <Column width="8rem" hAlign="End" importance="Low">
+                            <Text text="Safety Stock"/>
+                        </Column>
+
+                        <Column width="9rem" hAlign="End" importance="High">
+                            <Text text="Available Quantity"/>
+                        </Column>
+
+                        <Column width="9rem" importance="High">
+                            <Text text="Stock Status"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem vAlign="Middle">
+                            <cells>
+
+                                <ObjectIdentifier
+                                    title="{lowStock>materialCode}"
+                                    text="{lowStock>materialDescription}"/>
+
+                                <Text
+                                    text="{lowStock>plantName}"
+                                    wrapping="true"/>
+
+                                <Text
+                                    text="{lowStock>storageLocationName}"
+                                    wrapping="true"/>
+
+                                <Text text="{lowStock>reorderLevel}"/>
+
+                                <Text text="{lowStock>safetyStock}"/>
+
+                                <ObjectNumber
+                                    number="{lowStock>availableQty}"/>
+
+                                <ObjectStatus
+                                    text="{lowStock>status}"
+                                    state="{lowStock>statusState}"/>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

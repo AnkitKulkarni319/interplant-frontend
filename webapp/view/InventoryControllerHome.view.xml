@@ -1,0 +1,311 @@
+
+<mvc:View
+    controllerName="interplant.inventorycontroller.inventorycontroller.controller.InventoryControllerHome"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Inventory Controller Dashboard"
+        class="sapUiResponsiveContentPadding">
+
+        <content>
+
+            <VBox
+                width="100%"
+                class="sapUiMediumMarginBottom">
+
+                <!-- Welcome Section -->
+
+                <VBox class="sapUiMediumMarginBottom">
+
+                    <Title
+                        text="Welcome to Inventory Controller Operations"
+                        level="H2"/>
+
+                    <Text
+                        text="Monitor warehouse inventory, stock movements and reservations across plants and storage locations."
+                        class="sapUiSmallMarginTop"/>
+
+                </VBox>
+
+                <!-- Information Strip -->
+
+                <MessageStrip
+                    text="Use the dashboard to monitor stock availability, identify low-stock materials, review inventory movements and manage stock adjustments."
+                    type="Information"
+                    showIcon="true"
+                    showCloseButton="false"
+                    class="sapUiSmallMarginBottom"/>
+
+                <!-- Operational Overview -->
+
+                <Title
+                    text="Operational Overview"
+                    level="H3"
+                    class="sapUiMediumMarginBottom"/>
+
+                <FlexBox
+                    direction="Row"
+                    wrap="Wrap"
+                    justifyContent="Start"
+                    alignItems="Stretch"
+                    width="100%">
+
+                    <!-- Stock Overview -->
+
+                    <GenericTile
+                        header="Stock Overview"
+                        subheader="Inventory Monitoring"
+                        frameType="OneByOne"
+                        width="15rem"
+                        press=".onStockOverview"
+                        class="sapUiTinyMargin">
+
+                        <tileContent>
+                            <TileContent footer="View Stock Across Plants">
+                                <content>
+                                    <VBox alignItems="Center">
+                                        <core:Icon
+                                            src="sap-icon://database"
+                                            size="2.5rem"
+                                            color="#0A6ED1"/>
+                                    </VBox>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+
+                    </GenericTile>
+
+                    <!-- Low Stock Monitoring -->
+
+                    <GenericTile
+                        header="Low Stock Monitoring"
+                        subheader="Stock Level Monitoring"
+                        frameType="OneByOne"
+                        width="15rem"
+                        press=".onLowStock"
+                        class="sapUiTinyMargin">
+
+                        <tileContent>
+                            <TileContent footer="Monitor Reorder Levels">
+                                <content>
+                                    <VBox alignItems="Center">
+                                        <core:Icon
+                                            src="sap-icon://alert"
+                                            size="2.5rem"
+                                            color="#E9730C"/>
+                                    </VBox>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+
+                    </GenericTile>
+
+                    <!-- Stock Movement History -->
+
+                 
+
+                    <!-- Reservation Overview -->
+
+                    <GenericTile
+                        header="Reservation Overview"
+                        subheader="Reservation Monitoring"
+                        frameType="OneByOne"
+                        width="15rem"
+                        press=".onReservations"
+                        class="sapUiTinyMargin">
+
+                        <tileContent>
+                            <TileContent footer="Monitor Reserved Stock">
+                                <content>
+                                    <VBox alignItems="Center">
+                                        <core:Icon
+                                            src="sap-icon://locked"
+                                            size="2.5rem"
+                                            color="#8055B5"/>
+                                    </VBox>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+
+                    </GenericTile>
+
+                    <!-- Stock Adjustment -->
+
+                    <GenericTile
+                        header="Stock Adjustment"
+                        subheader="Inventory Adjustment"
+                        frameType="OneByOne"
+                        width="15rem"
+                        press=".onStockAdjustment"
+                        class="sapUiTinyMargin">
+
+                        <tileContent>
+                            <TileContent footer="Review Stock Adjustments">
+                                <content>
+                                    <VBox alignItems="Center">
+                                        <core:Icon
+                                            src="sap-icon://edit"
+                                            size="2.5rem"
+                                            color="#0A6ED1"/>
+                                    </VBox>
+                                </content>
+                            </TileContent>
+                        </tileContent>
+
+                    </GenericTile>
+
+                </FlexBox>
+
+                <!-- Workflow Section -->
+
+                <Title
+                    text="Inventory Management Workflow"
+                    level="H3"
+                    class="sapUiLargeMarginTop sapUiMediumMarginBottom"/>
+
+                <Panel
+                    headerText="Inventory Control Process"
+                    expandable="false"
+                    class="sapUiSmallMarginBottom">
+
+                    <content>
+
+                        <VBox
+                            class="sapUiMediumMargin"
+                            width="auto">
+
+                            <!-- Stage 1 -->
+
+                            <HBox
+                                alignItems="Center"
+                                class="sapUiSmallMarginBottom">
+
+                                <core:Icon
+                                    src="sap-icon://database"
+                                    size="1.5rem"
+                                    color="#0A6ED1"
+                                    class="sapUiMediumMarginEnd"/>
+
+                                <VBox>
+                                    <Title
+                                        text="1. Stock Overview"
+                                        level="H5"/>
+
+                                    <Text
+                                        text="Monitor material stock quantities across plants, storage locations and storage bins."/>
+
+                                </VBox>
+
+                            </HBox>
+
+                            <!-- Stage 2 -->
+
+                            <HBox
+                                alignItems="Center"
+                                class="sapUiSmallMarginBottom">
+
+                                <core:Icon
+                                    src="sap-icon://alert"
+                                    size="1.5rem"
+                                    color="#0A6ED1"
+                                    class="sapUiMediumMarginEnd"/>
+
+                                <VBox>
+                                    <Title
+                                        text="2. Low Stock Monitoring"
+                                        level="H5"/>
+
+                                    <Text
+                                        text="Identify materials that have fallen below their defined reorder levels."/>
+
+                                </VBox>
+
+                            </HBox>
+
+                            <!-- Stage 3 -->
+
+                            <HBox
+                                alignItems="Center"
+                                class="sapUiSmallMarginBottom">
+
+                                <core:Icon
+                                    src="sap-icon://history"
+                                    size="1.5rem"
+                                    color="#0A6ED1"
+                                    class="sapUiMediumMarginEnd"/>
+
+                                <VBox>
+                                    <Title
+                                        text="3. Stock Movement History"
+                                        level="H5"/>
+
+                                    <Text
+                                        text="Review inventory movement records and monitor stock changes."/>
+
+                                </VBox>
+
+                            </HBox>
+
+                            <!-- Stage 4 -->
+
+                            <HBox
+                                alignItems="Center"
+                                class="sapUiSmallMarginBottom">
+
+                                <core:Icon
+                                    src="sap-icon://locked"
+                                    size="1.5rem"
+                                    color="#0A6ED1"
+                                    class="sapUiMediumMarginEnd"/>
+
+                                <VBox>
+                                    <Title
+                                        text="4. Reservation Overview"
+                                        level="H5"/>
+
+                                    <Text
+                                        text="Monitor reserved, released and consumed inventory quantities."/>
+
+                                </VBox>
+
+                            </HBox>
+
+                            <!-- Stage 5 -->
+
+                            <HBox
+                                alignItems="Center">
+
+                                <core:Icon
+                                    src="sap-icon://edit"
+                                    size="1.5rem"
+                                    color="#0A6ED1"
+                                    class="sapUiMediumMarginEnd"/>
+
+                                <VBox>
+                                    <Title
+                                        text="5. Stock Adjustment"
+                                        level="H5"/>
+
+                                    <Text
+                                        text="Review eligible stock movements and perform permitted movement reversals."/>
+
+                                </VBox>
+
+                            </HBox>
+
+                        </VBox>
+
+                    </content>
+
+                </Panel>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

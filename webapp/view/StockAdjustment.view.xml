@@ -1,0 +1,174 @@
+
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="interplant.inventorycontroller.inventorycontroller.controller.StockAdjustment">
+
+    <Page
+        title="Stock Adjustment"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <content>
+            <VBox class="sapUiContentPadding" width="100%">
+
+                <Toolbar>
+                    <Title text="Adjust Inventory" level="H2"/>
+                    <ToolbarSpacer/>
+                    <Button
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        type="Transparent"
+                        press=".onRefresh"/>
+                </Toolbar>
+
+                <Panel
+                    headerText="Stock Selection"
+                    expandable="false"
+                    class="sapUiSmallMarginTop">
+
+                    <content>
+                        <VBox class="sapUiSmallMargin">
+
+                            <Label
+                                text="Select Stock Balance"
+                                required="true"/>
+
+                            <Select
+                                id="stockBalanceSelect"
+                                width="100%"
+                                forceSelection="false"
+                                selectedKey="{adjustment>/stockBalanceID}"
+                                items="{adjustment>/stockBalances}"
+                                change=".onStockChange">
+
+                                <core:Item
+                                    key="{adjustment>ID}"
+                                    text="{adjustment>displayText}"/>
+
+                            </Select>
+
+                            <Text
+                                class="sapUiSmallMarginTop"
+                                text="{adjustment>/currentStockText}"
+                                wrapping="true"/>
+
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <Panel
+                    headerText="Adjustment Details"
+                    expandable="false"
+                    class="sapUiSmallMarginTop">
+
+                    <content>
+                        <VBox class="sapUiSmallMargin">
+
+                            <Label
+                                text="Stock Category"
+                                required="true"/>
+
+                            <Select
+                                id="stockCategory"
+                                width="100%"
+                                selectedKey="{adjustment>/stockCategory}"
+                                change=".onCategoryChange">
+
+                                <core:Item
+                                    key="UNRESTRICTED"
+                                    text="Unrestricted"/>
+
+                                <core:Item
+                                    key="QUALITY"
+                                    text="Quality"/>
+
+                                <core:Item
+                                    key="BLOCKED"
+                                    text="Blocked"/>
+
+                            </Select>
+
+                            <Label
+                                text="Adjustment Type"
+                                required="true"
+                                class="sapUiSmallMarginTop"/>
+
+                            <Select
+                                id="adjustmentType"
+                                width="100%"
+                                selectedKey="{adjustment>/adjustmentType}">
+
+                                <core:Item
+                                    key="INCREASE"
+                                    text="Increase"/>
+
+                                <core:Item
+                                    key="DECREASE"
+                                    text="Decrease"/>
+
+                            </Select>
+
+                            <Label
+                                text="Adjustment Quantity"
+                                required="true"
+                                class="sapUiSmallMarginTop"/>
+
+                            <Input
+                                id="adjustmentQuantity"
+                                type="Number"
+                                value="{adjustment>/quantity}"
+                                placeholder="Enter quantity"/>
+
+                            <Label
+                                text="Movement Reason"
+                                required="true"
+                                class="sapUiSmallMarginTop"/>
+
+                            <Select
+                                id="movementReasonSelect"
+                                width="100%"
+                                forceSelection="false"
+                                selectedKey="{adjustment>/movementReasonID}"
+                                items="{adjustment>/movementReasons}">
+
+                                <core:Item
+                                    key="{adjustment>ID}"
+                                    text="{adjustment>description}"/>
+
+                            </Select>
+
+                            <Label
+                                text="Reference Number"
+                                class="sapUiSmallMarginTop"/>
+
+                            <Input
+                                id="referenceNumber"
+                                value="{adjustment>/referenceNumber}"
+                                placeholder="Enter reference number"/>
+
+                            <Toolbar class="sapUiSmallMarginTop">
+                                <ToolbarSpacer/>
+
+                                <Button
+                                    text="Clear"
+                                    type="Transparent"
+                                    press=".onClear"/>
+
+                                <Button
+                                    text="Post Adjustment"
+                                    type="Emphasized"
+                                    icon="sap-icon://accept"
+                                    press=".onPostAdjustment"/>
+
+                            </Toolbar>
+
+                        </VBox>
+                    </content>
+                </Panel>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
