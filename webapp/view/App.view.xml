@@ -1,0 +1,369 @@
+
+<mvc:View
+    controllerName="warehouse.warehouseoperator.controller.App"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:core="sap.ui.core">
+
+    <tnt:ToolPage id="toolPage">
+
+        <tnt:header>
+            <tnt:ToolHeader>
+
+                <Button
+                    icon="sap-icon://menu2"
+                    type="Transparent"
+                    tooltip="Toggle Navigation"
+                    press=".onSideNavButtonPress" />
+
+                <Title
+                    text="Warehouse Operator"
+                    level="H1" />
+
+                <ToolbarSpacer />
+
+                <ObjectStatus
+                    text="Warehouse Operations"
+                    state="Information"
+                    icon="sap-icon://building" />
+
+            </tnt:ToolHeader>
+        </tnt:header>
+
+        <tnt:sideContent>
+            <tnt:SideNavigation
+                id="sideNavigation"
+                expanded="true">
+
+                <tnt:NavigationList
+                    id="navigationList"
+                    selectedKey="home"
+                    itemSelect=".onNavigationItemSelect">
+
+                    <tnt:NavigationListItem
+                        text="Home"
+                        icon="sap-icon://home"
+                        key="home" />
+
+                    <tnt:NavigationListItem
+                        text="Stock Overview"
+                        icon="sap-icon://database"
+                        key="stock" />
+
+                    <tnt:NavigationListItem
+                        text="Transfer Worklist"
+                        icon="sap-icon://shipping-status"
+                        key="transfers" />
+
+                    <tnt:NavigationListItem
+                        text="Picking &amp; Reservation"
+                        icon="sap-icon://cart"
+                        key="picking" />
+
+                    <tnt:NavigationListItem
+                        text="Dispatch"
+                        icon="sap-icon://shipping-status"
+                        key="dispatch" />
+
+                    <tnt:NavigationListItem
+                        text="Goods Receipt"
+                        icon="sap-icon://inbox"
+                        key="receipt" />
+
+                </tnt:NavigationList>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+
+        <tnt:mainContents>
+
+            <NavContainer id="pageContainer">
+
+                <pages>
+
+                    <Page
+                        id="homePage"
+                        title="Warehouse Dashboard"
+                        class="sapUiResponsiveContentPadding">
+
+                        <content>
+
+                            <VBox
+                                width="100%"
+                                class="sapUiMediumMarginBottom">
+
+                                <!-- Welcome Section -->
+
+                                <VBox
+                                    class="sapUiMediumMarginBottom">
+
+                                    <Title
+                                        text="Welcome to Warehouse Operations"
+                                        level="H2" />
+
+                                    <Text
+                                        text="Monitor inventory and manage inter-plant stock transfer activities from one place."
+                                        class="sapUiSmallMarginTop" />
+
+                                </VBox>
+
+                                <MessageStrip
+                                    text="Use the dashboard to access stock, transfer, picking, dispatch and goods receipt operations."
+                                    type="Information"
+                                    showIcon="true"
+                                    showCloseButton="false"
+                                    class="sapUiSmallMarginBottom" />
+
+                                <!-- KPI Section -->
+
+                                <Title
+                                    text="Operational Overview"
+                                    level="H3"
+                                    class="sapUiMediumMarginBottom" />
+
+         
+<FlexBox
+    direction="Row"
+    wrap="Wrap"
+    justifyContent="Start"
+    alignItems="Stretch"
+    width="100%">
+
+    <GenericTile
+        header="Transfer Worklist"
+        subheader="Transfer Management"
+        frameType="OneByOne"
+        width="15rem"
+        press=".onDashboardTilePress"
+        class="sapUiTinyMargin">
+
+        <customData>
+            <core:CustomData
+                key="targetKey"
+                value="transfers" />
+        </customData>
+
+        <tileContent>
+            <TileContent footer="Manage Transfer Requests">
+                <content>
+                    <VBox alignItems="Center">
+                        <core:Icon
+                            src="sap-icon://shipping-status"
+                            size="2.5rem"
+                            color="#0A6ED1" />
+                    </VBox>
+                </content>
+            </TileContent>
+        </tileContent>
+    </GenericTile>
+
+    <GenericTile
+        header="Picking &amp; Reservation"
+        subheader="Warehouse Picking"
+        frameType="OneByOne"
+        width="15rem"
+        press=".onDashboardTilePress"
+        class="sapUiTinyMargin">
+
+        <customData>
+            <core:CustomData
+                key="targetKey"
+                value="picking" />
+        </customData>
+
+        <tileContent>
+            <TileContent footer="Manage Picking Activities">
+                <content>
+                    <VBox alignItems="Center">
+                        <core:Icon
+                            src="sap-icon://cart"
+                            size="2.5rem"
+                            color="#107E3E" />
+                    </VBox>
+                </content>
+            </TileContent>
+        </tileContent>
+    </GenericTile>
+
+    <GenericTile
+        header="Dispatch"
+        subheader="Outbound Operations"
+        frameType="OneByOne"
+        width="15rem"
+        press=".onDashboardTilePress"
+        class="sapUiTinyMargin">
+
+        <customData>
+            <core:CustomData
+                key="targetKey"
+                value="dispatch" />
+        </customData>
+
+        <tileContent>
+            <TileContent footer="Manage Dispatch">
+                <content>
+                    <VBox alignItems="Center">
+                        <core:Icon
+                            src="sap-icon://shipping-status"
+                            size="2.5rem"
+                            color="#8055B5" />
+                    </VBox>
+                </content>
+            </TileContent>
+        </tileContent>
+    </GenericTile>
+
+    <GenericTile
+        header="Goods Receipt"
+        subheader="Inbound Operations"
+        frameType="OneByOne"
+        width="15rem"
+        press=".onDashboardTilePress"
+        class="sapUiTinyMargin">
+
+        <customData>
+            <core:CustomData
+                key="targetKey"
+                value="receipt" />
+        </customData>
+
+        <tileContent>
+            <TileContent footer="Manage Goods Receipt">
+                <content>
+                    <VBox alignItems="Center">
+                        <core:Icon
+                            src="sap-icon://inbox"
+                            size="2.5rem"
+                            color="#0A6ED1" />
+                    </VBox>
+                </content>
+            </TileContent>
+        </tileContent>
+    </GenericTile>
+
+</FlexBox>
+
+
+                                <!-- Workflow Section -->
+
+                                <Title
+                                    text="Warehouse Workflow"
+                                    level="H3"
+                                    class="sapUiLargeMarginTop sapUiMediumMarginBottom" />
+
+                                <Panel
+                                    headerText="Inter-Plant Stock Transfer Process"
+                                    expandable="false"
+                                    class="sapUiSmallMarginBottom">
+
+                                    <content>
+
+                                        <VBox
+                                            class="sapUiMediumMargin"
+                                            width="auto">
+
+                                            <HBox
+                                                alignItems="Center"
+                                                class="sapUiSmallMarginBottom">
+
+                                                <core:Icon
+                                                    src="sap-icon://database"
+                                                    size="1.5rem"
+                                                    color="#0A6ED1"
+                                                    class="sapUiMediumMarginEnd" />
+
+                                                <VBox>
+                                                    <Title
+                                                        text="1. Stock Reservation"
+                                                        level="H5" />
+
+                                                    <Text
+                                                        text="Reserve available stock for approved transfer requests." />
+                                                </VBox>
+
+                                            </HBox>
+
+                                            <HBox
+                                                alignItems="Center"
+                                                class="sapUiSmallMarginBottom">
+
+                                                <core:Icon
+                                                    src="sap-icon://cart"
+                                                    size="1.5rem"
+                                                    color="#0A6ED1"
+                                                    class="sapUiMediumMarginEnd" />
+
+                                                <VBox>
+                                                    <Title
+                                                        text="2. Picking"
+                                                        level="H5" />
+
+                                                    <Text
+                                                        text="Pick the required materials and prepare them for dispatch." />
+                                                </VBox>
+
+                                            </HBox>
+
+                                            <HBox
+                                                alignItems="Center"
+                                                class="sapUiSmallMarginBottom">
+
+                                                <core:Icon
+                                                    src="sap-icon://shipping-status"
+                                                    size="1.5rem"
+                                                    color="#0A6ED1"
+                                                    class="sapUiMediumMarginEnd" />
+
+                                                <VBox>
+                                                    <Title
+                                                        text="3. Dispatch"
+                                                        level="H5" />
+
+                                                    <Text
+                                                        text="Dispatch picked materials to the destination plant." />
+                                                </VBox>
+
+                                            </HBox>
+
+                                            <HBox
+                                                alignItems="Center">
+
+                                                <core:Icon
+                                                    src="sap-icon://inbox"
+                                                    size="1.5rem"
+                                                    color="#0A6ED1"
+                                                    class="sapUiMediumMarginEnd" />
+
+                                                <VBox>
+                                                    <Title
+                                                        text="4. Goods Receipt"
+                                                        level="H5" />
+
+                                                    <Text
+                                                        text="Record received quantities and complete the receiving process." />
+                                                </VBox>
+
+                                            </HBox>
+
+                                        </VBox>
+
+                                    </content>
+
+                                </Panel>
+
+                            </VBox>
+
+                        </content>
+
+                    </Page>
+
+                </pages>
+
+            </NavContainer>
+
+        </tnt:mainContents>
+
+    </tnt:ToolPage>
+
+</mvc:View>

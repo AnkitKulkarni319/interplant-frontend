@@ -1,0 +1,313 @@
+
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="warehouse.warehouseoperator.controller.TransferWorklist">
+
+    <Page
+        title="Transfer Worklist"
+        enableScrolling="true">
+
+        <content>
+
+            <VBox class="sapUiResponsiveContentPadding">
+
+                <!-- Page Header -->
+                <Toolbar class="sapUiSmallMarginBottom">
+
+                    <Title
+                        text="Inter-Plant Transfer Requests"
+                        level="H2"/>
+
+                    <ToolbarSpacer/>
+
+                    <Button
+                        text="Refresh"
+                        icon="sap-icon://refresh"
+                        type="Transparent"
+                        press=".loadTransferRequests"/>
+
+                </Toolbar>
+
+                <Text
+                    text="View and track transfer requests originating from your warehouse."
+                    class="sapUiSmallMarginBottom sapUiTinyMarginBegin"
+                    wrapping="true"/>
+
+                <!-- Transfer Filters -->
+                <Panel
+                    headerText="Filter Transfer Requests"
+                    expandable="false"
+                    class="sapUiSmallMarginBottom">
+
+                    <content>
+
+                        <HBox
+                            wrap="Wrap"
+                            alignItems="End"
+                            class="sapUiSmallMargin">
+
+                            <!-- Source Plant -->
+                            <VBox
+                                width="18rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                <Label
+                                    text="Source Plant"
+                                    labelFor="sourcePlantFilter"/>
+
+                                <Select
+                                    id="sourcePlantFilter"
+                                    width="100%"
+                                    selectedKey="{filters>/selectedPlant}"
+                                    items="{filters>/plants}"
+                                    change=".onSourcePlantChange">
+
+                                    <core:Item
+                                        key="{filters>key}"
+                                        text="{filters>text}"/>
+
+                                </Select>
+
+                            </VBox>
+
+                            <!-- Source Storage Location -->
+                            <VBox
+                                width="18rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                <Label
+                                    text="Source Storage Location"
+                                    labelFor="sourceLocationFilter"/>
+
+                                <Select
+                                    id="sourceLocationFilter"
+                                    width="100%"
+                                    selectedKey="{filters>/selectedStorageLocation}"
+                                    items="{filters>/storageLocations}"
+                                    change=".onWorklistFilterChange">
+
+                                    <core:Item
+                                        key="{filters>key}"
+                                        text="{filters>text}"/>
+
+                                </Select>
+
+                            </VBox>
+
+                            <!-- Transfer Status -->
+                            <VBox
+                                width="18rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                <Label
+                                    text="Status"
+                                    labelFor="transferStatusFilter"/>
+
+                                <Select
+                                    id="transferStatusFilter"
+                                    width="100%"
+                                    selectedKey="{filters>/selectedStatus}"
+                                    items="{filters>/statuses}"
+                                    change=".onWorklistFilterChange">
+
+                                    <core:Item
+                                        key="{filters>key}"
+                                        text="{filters>text}"/>
+
+                                </Select>
+
+                            </VBox>
+
+                            <!-- Reset Filters -->
+                            <VBox
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                <Button
+                                    text="Reset Filters"
+                                    icon="sap-icon://clear-filter"
+                                    type="Transparent"
+                                    press=".onResetFilters"/>
+
+                            </VBox>
+
+                        </HBox>
+
+                    </content>
+
+                </Panel>
+
+                <!-- Transfer Requests Table -->
+                <Table
+                    id="transferTable"
+                    items="{worklist>/transfers}"
+                    mode="SingleSelectMaster"
+                    selectionChange=".onTransferSelect"
+                    noDataText="No transfer requests found"
+                    inset="false"
+                    width="100%"
+                    class="sapUiSmallMarginBottom">
+
+                    <columns>
+
+                        <Column>
+                            <Text text="Transfer Number"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Source Plant"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Source Location"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Destination Plant"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Destination Location"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Status"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem
+                            type="Active"
+                            vAlign="Middle">
+
+                            <cells>
+
+                                <Text
+                                    text="{worklist>transferNumber}"/>
+
+                                <Text
+                                    text="{worklist>sourcePlantName}"/>
+
+                                <Text
+                                    text="{worklist>sourceStorageLocationName}"/>
+
+                                <Text
+                                    text="{worklist>destinationPlantName}"/>
+
+                                <Text
+                                    text="{worklist>destinationStorageLocationName}"/>
+
+                                <ObjectStatus
+                                    text="{worklist>status}"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+                <!-- Selected Transfer Details -->
+                <Panel
+                    headerText="Transfer Items"
+                    visible="{details>/visible}"
+                    expandable="false"
+                    class="sapUiMediumMarginTop">
+
+                    <content>
+
+                        <VBox class="sapUiResponsiveContentPadding">
+
+                            <Title
+                                text="{details>/transferNumber}"
+                                level="H3"/>
+
+                            <ObjectStatus
+                                title="Status"
+                                text="{details>/status}"
+                                class="sapUiSmallMarginBottom"/>
+
+                            <!-- Transfer Items Table -->
+                            <Table
+                                items="{transferItems>/items}"
+                                noDataText="No items for selected transfer"
+                                inset="false"
+                                width="100%">
+
+                                <columns>
+
+                                    <Column>
+                                        <Text text="Material"/>
+                                    </Column>
+
+                                    <Column>
+                                        <Text text="Batch"/>
+                                    </Column>
+
+                                    <Column hAlign="End">
+                                        <Text text="Requested"/>
+                                    </Column>
+
+                                    <Column hAlign="End">
+                                        <Text text="Dispatched"/>
+                                    </Column>
+
+                                    <Column hAlign="End">
+                                        <Text text="Received"/>
+                                    </Column>
+
+                                    <Column hAlign="End">
+                                        <Text text="Damaged"/>
+                                    </Column>
+
+                                </columns>
+
+                                <items>
+
+                                    <ColumnListItem vAlign="Middle">
+
+                                        <cells>
+
+                                            <Text
+                                                text="{transferItems>materialDisplay}"/>
+
+                                            <Text
+                                                text="{transferItems>batchNumber}"/>
+
+                                            <Text
+                                                text="{transferItems>requestedQty}"/>
+
+                                            <Text
+                                                text="{transferItems>dispatchedQty}"/>
+
+                                            <Text
+                                                text="{transferItems>receivedQty}"/>
+
+                                            <Text
+                                                text="{transferItems>damagedQty}"/>
+
+                                        </cells>
+
+                                    </ColumnListItem>
+
+                                </items>
+
+                            </Table>
+
+                        </VBox>
+
+                    </content>
+
+                </Panel>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

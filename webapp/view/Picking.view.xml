@@ -1,0 +1,343 @@
+
+<mvc:View
+    controllerName="warehouse.warehouseoperator.controller.Picking"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        title="Reservation and Picking"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        class="sapUiContentPadding">
+
+        <content>
+
+            <VBox
+                class="sapUiMediumMargin"
+                width="auto">
+
+                <!-- Page Heading -->
+
+                <VBox class="sapUiSmallMarginBottom">
+
+                    <Title
+                        text="Reservation and Picking"
+                        level="H2"/>
+
+                    <Text
+                        text="Manage approved transfers, check stock availability, and reserve materials for picking."
+                        class="sapUiTinyMarginTop sapUiTextColorSecondary"/>
+
+                </VBox>
+
+                <!-- Filter Section -->
+
+                <Panel
+                    headerText="Filter Transfers"
+                    expandable="false"
+                    class="sapUiSmallMarginBottom">
+
+                    <content>
+
+                        <HBox
+                            alignItems="End"
+                            wrap="Wrap"
+                            class="sapUiSmallMargin">
+
+                            <VBox
+                                width="16rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                <Label
+                                    text="Source Plant"
+                                    labelFor="sourcePlantFilter"/>
+
+                                <Select
+                                    id="sourcePlantFilter"
+                                    width="100%"
+                                    selectedKey=""
+                                    change=".onFilterChange">
+
+                                    <core:Item
+                                        key=""
+                                        text="All Source Plants"/>
+
+                                </Select>
+
+                            </VBox>
+
+                            <VBox
+                                width="16rem"
+                                class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                                <Label
+                                    text="Destination Plant"
+                                    labelFor="destinationPlantFilter"/>
+
+                                <Select
+                                    id="destinationPlantFilter"
+                                    width="100%"
+                                    selectedKey=""
+                                    change=".onFilterChange">
+
+                                    <core:Item
+                                        key=""
+                                        text="All Destination Plants"/>
+
+                                </Select>
+
+                            </VBox>
+
+                            <HBox
+                                alignItems="Center"
+                                class="sapUiSmallMarginBottom">
+
+                                <Button
+                                    text="Reset Filters"
+                                    icon="sap-icon://reset"
+                                    type="Transparent"
+                                    press=".onResetFilters"/>
+
+                            </HBox>
+
+                        </HBox>
+
+                    </content>
+
+                </Panel>
+
+                <!-- Approved Transfers Table -->
+
+                <Table
+                    id="pickingTransferTable"
+                    items="{/TransferRequests}"
+                    mode="SingleSelectMaster"
+                    selectionChange=".onTransferSelect"
+                    updateFinished=".onTransfersUpdateFinished"
+                    growing="true"
+                    growingThreshold="10"
+                    inset="false"
+                    noDataText="No approved transfers available">
+
+                    <headerToolbar>
+
+                        <Toolbar>
+
+                            <Title
+                                text="Approved Transfers"
+                                level="H3"/>
+
+                            <ToolbarSpacer/>
+
+                            <Button
+                                icon="sap-icon://refresh"
+                                text="Refresh"
+                                type="Transparent"
+                                press=".onRefresh"/>
+
+                        </Toolbar>
+
+                    </headerToolbar>
+
+                    <columns>
+
+                        <Column width="20%">
+                            <Text text="Transfer Number"/>
+                        </Column>
+
+                        <Column width="25%">
+                            <Text text="Source Plant"/>
+                        </Column>
+
+                        <Column width="25%">
+                            <Text text="Destination Plant"/>
+                        </Column>
+
+                        <Column width="20%">
+                            <Text text="Status"/>
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem
+                            type="Active"
+                            vAlign="Middle">
+
+                            <cells>
+
+                                <Text
+                                    text="{transferNumber}"
+                                    wrapping="false"/>
+
+                                <Text
+                                    text="{
+                                        path: 'sourcePlant_ID',
+                                        formatter: '.formatPlant'
+                                    }"/>
+
+                                <Text
+                                    text="{
+                                        path: 'destinationPlant_ID',
+                                        formatter: '.formatPlant'
+                                    }"/>
+
+                                <ObjectStatus
+                                    text="{status}"
+                                    state="Success"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+                <!-- Transfer Items Table -->
+
+                <VBox class="sapUiMediumMarginTop">
+
+                    <Title
+                        text="Transfer Items"
+                        level="H3"
+                        class="sapUiSmallMarginBottom"/>
+
+                    <Text
+                        text="Select an approved transfer above to view its items and manage reservations."
+                        class="sapUiTinyMarginBottom sapUiTextColorSecondary"/>
+
+                    <Table
+                        id="pickingItemsTable"
+                        items="{items}"
+                        updateFinished=".onItemsUpdateFinished"
+                        growing="true"
+                        growingThreshold="10"
+                        inset="false"
+                        noDataText="Select a transfer to view its items">
+
+                        <columns>
+
+                            <Column width="20%">
+                                <Text text="Material"/>
+                            </Column>
+
+                            <Column width="13%">
+                                <Text text="Batch"/>
+                            </Column>
+
+                            <Column
+                                width="12%"
+                                hAlign="End">
+
+                                <Text text="Requested Qty"/>
+
+                            </Column>
+
+                            <Column
+                                width="12%"
+                                hAlign="End">
+
+                                <Text text="Available Qty"/>
+
+                            </Column>
+
+                            <Column width="16%">
+                                <Text text="Stock Check"/>
+                            </Column>
+
+                            <Column width="27%">
+                                <Text text="Action"/>
+                            </Column>
+
+                        </columns>
+
+                        <items>
+
+                            <ColumnListItem vAlign="Middle">
+
+                                <cells>
+
+                                    <Text
+                                        text="{
+                                            path: 'material_ID',
+                                            formatter: '.formatMaterial'
+                                        }"
+                                        wrapping="true"/>
+
+                                    <Text text="{batchNumber}"/>
+
+                                    <Text
+                                        text="{requestedQty}"
+                                        textAlign="End"/>
+
+                                    <Text
+                                        id="availableQtyText"
+                                        text="0"
+                                        textAlign="End"/>
+
+                                    <ObjectStatus
+                                        id="stockCheckStatus"
+                                        text="Select a transfer"
+                                        state="Information"/>
+
+                                    <HBox
+                                        alignItems="Center"
+                                        wrap="Wrap">
+
+                                        <Button
+                                            id="reserveItemButton"
+                                            text="Reserve"
+                                            icon="sap-icon://locked"
+                                            type="Emphasized"
+                                            enabled="false"
+                                            visible="true"
+                                            press=".onReserveItem"/>
+
+                                        <Button
+                                            id="releaseReservationButton"
+                                            text="Release"
+                                            icon="sap-icon://unlocked"
+                                            type="Reject"
+                                            enabled="false"
+                                            visible="false"
+                                            class="sapUiTinyMarginBegin"
+                                            press=".onReleaseReservation"/>
+
+                                    </HBox>
+
+                                </cells>
+
+                            </ColumnListItem>
+
+                        </items>
+
+                    </Table>
+
+                </VBox>
+
+                <!-- Start Picking -->
+
+                <HBox
+                    justifyContent="End"
+                    class="sapUiMediumMarginTop">
+
+                    <Button
+                        id="startPickingButton"
+                        text="Start Picking"
+                        icon="sap-icon://begin"
+                        type="Accept"
+                        enabled="false"
+                        press=".onStartPicking"/>
+
+                </HBox>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
